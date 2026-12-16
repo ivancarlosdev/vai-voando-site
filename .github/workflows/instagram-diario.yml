@@ -37,6 +37,12 @@ jobs:
           fi
       - name: Selecionar pacote e montar os cinco slides
         run: |
+          if [ "$GITHUB_EVENT_NAME" != schedule ]; then
+            today=$(TZ=America/Sao_Paulo date +%F)
+            if [ -d "instagram/$today" ]; then
+              mv "instagram/$today" "$RUNNER_TEMP/material-publicado"
+            fi
+          fi
           /usr/bin/python3 social/gerar.py
           echo "DIA=$(TZ=America/Sao_Paulo date +%F)" >> "$GITHUB_ENV"
       - name: Validar perfil, catálogo e leitura da Meta sem publicar
