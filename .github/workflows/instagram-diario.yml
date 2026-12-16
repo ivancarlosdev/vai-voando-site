@@ -1,5 +1,7 @@
 name: Instagram diário via Meta
 on:
+  schedule:
+    - cron: '0 12 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,6 +22,7 @@ jobs:
           sparse-checkout: |
             social
             docs/marca
+            instagram
       - name: Preparar ambiente e histórico
         run: |
           set -eu
@@ -48,7 +51,6 @@ jobs:
           path: previa.jpg
           retention-days: 1
       - name: Hospedar somente material final em branch separada
-        if: github.event_name == 'schedule'
         run: |
           set -eu
           export GIT_INDEX_FILE="$RUNNER_TEMP/media-index"
@@ -62,7 +64,12 @@ jobs:
           fi
           git update-index --add -- "instagram/$DIA/"0{1..5}.jpg "instagram/$DIA/post.json"
           media=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "Carrossel $DIA")
-          git push origin "$media:refs/heads/instagram-media"
+          test "$(git ls-tree -r --name-only "$media" "instagram/$DIA" | wc -l)" -eq 6
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            git push origin "$media:refs/heads/instagram-media"
+          else
+            git push --dry-run origin "$media:refs/heads/instagram-media"
+          fi
           echo "MEDIA_SHA=$media" >> "$GITHUB_ENV"
       - name: Publicar um carrossel na conta verificada
         if: github.event_name == 'schedule'
