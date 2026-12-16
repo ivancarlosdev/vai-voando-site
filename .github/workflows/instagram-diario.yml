@@ -1,0 +1,71 @@
+name: Instagram diário via Meta
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/instagram-diario.yml', 'social/*']
+permissions:
+  contents: write
+concurrency:
+  group: instagram-morada-do-sol
+  cancel-in-progress: false
+jobs:
+  produzir:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            social
+            docs/marca
+      - name: Preparar ambiente e histórico
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-liberation2 python3-pil
+          if git ls-remote --exit-code --heads origin instagram-media; then
+            git fetch --depth=1 origin refs/heads/instagram-media
+            echo "PREV=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+            git archive FETCH_HEAD | tar -x
+          else
+            test "$?" = 2
+          fi
+      - name: Selecionar pacote e montar os cinco slides
+        run: |
+          /usr/bin/python3 social/gerar.py
+          echo "DIA=$(TZ=America/Sao_Paulo date +%F)" >> "$GITHUB_ENV"
+      - name: Validar perfil, catálogo e leitura da Meta sem publicar
+        env:
+          META_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          DRY_RUN: 'yes'
+        run: node social/publicar.mjs
+      - name: Disponibilizar prévia
+        uses: actions/upload-artifact@v4
+        with:
+          name: previa
+          path: previa.jpg
+          retention-days: 1
+      - name: Hospedar somente material final em branch separada
+        if: github.event_name == 'schedule'
+        run: |
+          set -eu
+          export GIT_INDEX_FILE="$RUNNER_TEMP/media-index"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          parents=()
+          if [ -n "${PREV:-}" ]; then
+            git read-tree "$PREV"
+            parents=(-p "$PREV")
+            git ls-files 'instagram/*/*.jpg' | xargs -r git update-index --force-remove --
+          fi
+          git update-index --add -- "instagram/$DIA/"0{1..5}.jpg "instagram/$DIA/post.json"
+          media=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "Carrossel $DIA")
+          git push origin "$media:refs/heads/instagram-media"
+          echo "MEDIA_SHA=$media" >> "$GITHUB_ENV"
+      - name: Publicar um carrossel na conta verificada
+        if: github.event_name == 'schedule'
+        env:
+          META_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: node social/publicar.mjs
