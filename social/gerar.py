@@ -81,11 +81,9 @@ def caption(p):
     start=[f'Qual destas três paradas em {c} combina mais com você?',f'Vai conhecer {c}? Salve estas três ideias para montar seu roteiro.',f'Um dia livre em {c} e três lugares para escolher. Por onde você começaria?'][now.toordinal()%3]
     s=start+'\n\n'+'\n\n'.join('📍 '+t[i]+'\n'+t[i+1] for i in range(0,6,2))
     s+=f'\n\n✈️ Procure {c} em www.vaivoandomoradadosol.com.br e veja as opções com saída de São Paulo. Confira os itens incluídos em cada pacote e confirme as datas com a agência.\n\n#VaiVoando #MoradaDoSolViagens #'+c.replace(' ','')
-    s+='\n\nFotos via Wikimedia Commons. Recortes e textos sobrepostos. Cada adaptação segue a licença indicada.\n'
-    for i,a in enumerate(p['photos']):
-        s+=f"{i+1}. {a['author']} · {a['license']} · {a['page']}\n"
-    s+='\n'.join(sorted(set(a['licenseUrl'] for a in p['photos'])))
-    if len(s)>2200:raise ValueError('Créditos excedem limite')
+    reference='Fotos e créditos: www.vaivoandomoradadosol.com.br/fotos/#'+key(c).replace(' ','-')
+    s=s.replace('\n\n#VaiVoando', '\n\n'+reference+'\n\n#VaiVoando')
+    if len(s)>2200:raise ValueError('Legenda excede limite')
     return s
 def main():
     folder=out/date
