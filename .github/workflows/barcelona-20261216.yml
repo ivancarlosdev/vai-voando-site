@@ -1,0 +1,83 @@
+name: Publicação extra de Barcelona
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/barcelona-20261216.yml']
+permissions:
+  contents: write
+concurrency:
+  group: instagram-morada-do-sol
+  cancel-in-progress: false
+jobs:
+  produzir:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == '1' && github.event.head_commit.message == 'Publicar Barcelona em 16-12-2026'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            social
+            docs/marca
+            instagram
+      - name: Preparar ambiente e histórico
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-liberation2 python3-pil
+          if git ls-remote --exit-code --heads origin instagram-media; then
+            git fetch --depth=1 origin refs/heads/instagram-media
+            echo "PREV=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+            git archive FETCH_HEAD | tar -x
+          else
+            test "$?" = 2
+          fi
+      - name: Selecionar pacote e montar os cinco slides
+        run: |
+          test "$(TZ=America/Sao_Paulo date +%F)" = 2026-12-16
+          test -f instagram/2026-12-16/post.json
+          python3 - <<'PY'
+          from pathlib import Path
+          g=Path('social/gerar.py')
+          g.write_text(g.read_text().replace('folder=out/date',"folder=out/(date+'-extra')"))
+          p=Path('social/publicar.mjs')
+          src=p.read_text().replace("dir='instagram/'+today","dir='instagram/'+today+'-extra'").replace('fields=timestamp,caption','fields=id,timestamp,caption').replace('day(p.timestamp)===today||p.caption===caption',"(day(p.timestamp)===today && p.id!=='17916964449569211')||p.caption===caption")
+          src=src.replace("post.id+'?fields=permalink'","post.id+'?fields=permalink,caption,media_type,children{id}'")
+          p.write_text(src+"\ncheck(result.media_type==='CAROUSEL_ALBUM' && result.children.data.length===5 && result.caption.trim()===caption.trim(),'Conferir post existente, sem repetir');console.log('Cinco slides e legenda confirmados')\n")
+          PY
+          /usr/bin/python3 social/gerar.py
+          node -e "if(require('./instagram/2026-12-16-extra/post.json').destino!=='Barcelona') process.exit(1)"
+          echo "DIA=$(TZ=America/Sao_Paulo date +%F)-extra" >> "$GITHUB_ENV"
+      - name: Validar perfil, catálogo e leitura da Meta sem publicar
+        env:
+          META_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          DRY_RUN: 'yes'
+        run: node social/publicar.mjs
+      - name: Disponibilizar prévia
+        uses: actions/upload-artifact@v4
+        with:
+          name: previa
+          path: previa.jpg
+          retention-days: 1
+      - name: Hospedar somente material final em branch separada
+        run: |
+          set -eu
+          export GIT_INDEX_FILE="$RUNNER_TEMP/media-index"
+          node -e "const p=require('./instagram/2026-12-16-extra/post.json');if(!p.caption.includes('?destino=barcelona')||/wikimedia|créditos|creativecommons/i.test(p.caption))process.exit(1)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          parents=()
+          if [ -n "${PREV:-}" ]; then
+            git read-tree "$PREV"
+            parents=(-p "$PREV")
+            git ls-files 'instagram/*/*.jpg' | xargs -r git update-index --force-remove --
+          fi
+          git update-index --add -- "instagram/$DIA/"0{1..5}.jpg "instagram/$DIA/post.json"
+          media=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "Carrossel $DIA")
+          test "$(git ls-tree -r --name-only "$media" "instagram/$DIA" | wc -l)" -eq 6
+          git push origin "$media:refs/heads/instagram-media"
+          echo "MEDIA_SHA=$media" >> "$GITHUB_ENV"
+      - name: Publicar um carrossel na conta verificada
+        env:
+          META_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: node social/publicar.mjs
