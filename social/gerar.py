@@ -80,7 +80,7 @@ def caption(p):
     c=p['city'];t=p['tips']
     start=[f'Qual destas três paradas em {c} combina mais com você?',f'Vai conhecer {c}? Salve estas três ideias para montar seu roteiro.',f'Um dia livre em {c} e três lugares para escolher. Por onde você começaria?'][now.toordinal()%3]
     s=start+'\n\n'+'\n\n'.join('📍 '+t[i]+'\n'+t[i+1] for i in range(0,6,2))
-    s+=f'\n\n✈️ Veja os pacotes para {c} com saída de São Paulo em www.vaivoandomoradadosol.com.br/?destino={urllib.parse.quote(key(c))} Confira os itens incluídos em cada pacote e confirme as datas com a agência.\n\n#VaiVoando #MoradaDoSolViagens #'+c.replace(' ','')
+    s+=f'\n\n✈️ Veja os pacotes para {c} com saída de São Paulo. Confira os itens incluídos e confirme as datas com a agência.\nwww.vaivoandomoradadosol.com.br/?destino={urllib.parse.quote(key(c))}\n\n#VaiVoando #MoradaDoSolViagens #'+c.replace(' ','')
     if len(s)>2200:raise ValueError('Legenda excede limite')
     return s
 def main():
