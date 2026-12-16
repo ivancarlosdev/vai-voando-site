@@ -168,6 +168,40 @@
 
     <p class="aviso-carga" id="atualizado-linha" style="margin-top:28px"></p>
   </div>
+  <aside style="max-width:1100px;margin:18px auto;padding:0 20px 20px;font-size:14px;line-height:1.6" aria-label="Fotografias do Instagram">
+    <div id="autoria-fotos"></div>
+    <a href="/fotos/" style="color:#075b75;text-decoration:underline">Créditos e licenças das fotos do Instagram por destino</a>
+  </aside>
+  <script>
+    (() => {
+      const city = new URLSearchParams(location.search).get('destino');
+      if (!city) return;
+      const id = city.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,'-');
+      fetch('/fotos/').then(r => r.ok ? r.text() : '').then(html => {
+        const section = new DOMParser().parseFromString(html,'text/html').getElementById(id);
+        if (!section || section.tagName !== 'SECTION') return;
+        const box = document.getElementById('autoria-fotos');
+        const title = document.createElement('strong');
+        title.textContent = 'Fotos do Instagram · ' + section.querySelector('h2').textContent;
+        const list = document.createElement('ol');
+        for (const source of section.querySelectorAll('li')) {
+          const row = document.createElement('li');
+          const author = source.querySelector('small').firstChild.textContent;
+          for (const link of source.querySelectorAll('a')) {
+            const a = document.createElement('a');
+            if (!/^https?:\/\/(commons\.wikimedia\.org|creativecommons\.org)\//.test(link.href)) continue;
+            a.href = link.href;
+            a.textContent = link.textContent;
+            a.style.cssText = 'color:#075b75;text-decoration:underline';
+            if (row.childNodes.length) row.append(' — ',author);
+            row.append(a);
+          }
+          list.append(row);
+        }
+        box.append(title,list,'Fotos recortadas e adaptadas com texto e marca da agência, sob as licenças indicadas.',document.createElement('br'));
+      }).catch(() => {});
+    })();
+  </script>
 </main>
 
 <footer class="rodape" id="rodape"></footer>
