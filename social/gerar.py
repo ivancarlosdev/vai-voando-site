@@ -356,13 +356,28 @@ def caption_dicas(p):
     s+=f'\n\n✈️ Veja os pacotes para {c} com saída de São Paulo. Confira os itens incluídos e confirme as datas com a agência.\nwww.vaivoandomoradadosol.com.br/?destino={urllib.parse.quote(key(c))}\n\n#VaiVoando #MoradaDoSolViagens #'+c.replace(' ','')
     if len(s)>2200:raise ValueError('Legenda excede limite')
     return s
-def salvar(folder,images,meta):
+def story(slide):
+    from PIL import ImageFilter
+    W,H=1080,1920
+    bg=cover(slide,(W,H)).filter(ImageFilter.GaussianBlur(28))
+    bg=Image.blend(bg,Image.new('RGB',(W,H),NAVY),.55)
+    bg.paste(slide.resize((1080,1350)),(0,300))
+    d=ImageDraw.Draw(bg)
+    t='Responda este Story ou chame no WhatsApp'
+    d.text((W/2,1686),t,font=mfont('Bold',fit(d,t,960,34,22,'Bold')),fill='white',anchor='mt')
+    t='(16) 99142-0330'
+    d.text((W/2,1736),t,font=mfont('Black',46),fill=YEL,anchor='mt')
+    return bg
+def salvar(folder,images,meta,stories=()):
     folder.mkdir(exist_ok=True,parents=True)
     preview=Image.new('RGB',(1350,338))
     for i,im in enumerate(images):
         im.save(folder/f'0{i+1}.jpg',quality=92,optimize=True)
         preview.paste(im.resize((270,338)),(270*i,0))
     preview.save('previa.jpg',quality=90)
+    for i,im in enumerate(stories):
+        im.save(folder/f'story_0{i+1}.jpg',quality=90,optimize=True)
+    meta['stories']=len(stories)
     (folder/'post.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding='utf8')
 def flyer_oferta(o,logo):
     places={key(x['city']):x for x in read(base/'destinos.json')}
@@ -398,7 +413,7 @@ def main():
           meta=dict(account='vaivoando.moradadosol',date=date,tipo='ofertas',slug=lista[0]['slug'],slugs=[o['slug'] for o in lista],
               destino=lista[0]['destino'],destinos=[o['destino'] for o in lista],country='Brasil' if lista[0]['categoria']=='Nacional' else 'Exterior',
               caption=caption_ofertas(lista),ofertas=[{k:o[k] for k in ('slug','destino','preco','parcela','taxas','hotel','saidas')} for o in lista],link=host)
-          salvar(folder,images,meta);return
+          salvar(folder,images,meta,[story(im) for im in images]);return
     options=select()
     print('Destinos elegíveis:',len(options),flush=True)
     for p,o in options[:6]:
@@ -409,6 +424,8 @@ def main():
         except (ValueError,OSError) as e:
             print(e);continue
         meta=dict(account='vaivoando.moradadosol',date=date,tipo='dicas',slug=o['slug'],destino=p['city'],country=p['country'],caption=text,link=host+'?destino='+urllib.parse.quote(key(p['city'])))
-        salvar(folder,images,meta);return
+        try:ultimo=flyer_oferta(o,logo)
+        except (ValueError,OSError) as e:print('Flyer do Story indisponível:',e);ultimo=images[4]
+        salvar(folder,images,meta,[story(im) for im in images[:4]]+[story(ultimo)]);return
     raise RuntimeError('Não há material válido para hoje')
 if __name__=='__main__':main()

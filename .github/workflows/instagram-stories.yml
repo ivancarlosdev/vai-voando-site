@@ -1,0 +1,36 @@
+name: Stories diários via Meta
+on:
+  schedule:
+    - cron: '30 12-23 * * *'
+    - cron: '30 0-1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: instagram-stories-morada-do-sol
+  cancel-in-progress: false
+jobs:
+  story:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: social
+      - name: Buscar material do dia
+        run: |
+          set -eu
+          if git ls-remote --exit-code --heads origin instagram-media; then
+            git fetch --depth=1 origin refs/heads/instagram-media
+            echo "MEDIA_SHA=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+            git archive FETCH_HEAD instagram | tar -x
+          else
+            test "$?" = 2
+            echo "Sem material publicado ainda"
+          fi
+      - name: Publicar o próximo Story do dia
+        env:
+          META_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && 'yes' || 'no' }}
+        run: node social/stories.mjs

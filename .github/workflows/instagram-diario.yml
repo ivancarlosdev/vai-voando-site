@@ -75,9 +75,9 @@ jobs:
             parents=(-p "$PREV")
             git ls-files 'instagram/*/*.jpg' | xargs -r git update-index --force-remove --
           fi
-          git update-index --add -- "instagram/$DIA/"0{1..5}.jpg "instagram/$DIA/post.json"
+          git update-index --add -- "instagram/$DIA/"0{1..5}.jpg "instagram/$DIA/"story_0{1..5}.jpg "instagram/$DIA/post.json"
           media=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "Carrossel $DIA")
-          test "$(git ls-tree -r --name-only "$media" "instagram/$DIA" | wc -l)" -eq 6
+          test "$(git ls-tree -r --name-only "$media" "instagram/$DIA" | wc -l)" -eq 11
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
             git push origin "$media:refs/heads/instagram-media"
           else
