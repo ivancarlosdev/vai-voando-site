@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '0 12 * * *'
   workflow_dispatch:
+    inputs:
+      modo:
+        description: 'Forçar tipo de post na prévia (ofertas ou dicas). Vazio = alternância automática'
+        required: false
+        default: ''
   push:
     branches: [main]
     paths: ['.github/workflows/instagram-diario.yml', 'social/*']
@@ -36,6 +41,8 @@ jobs:
             test "$?" = 2
           fi
       - name: Selecionar pacote e montar os cinco slides
+        env:
+          MODO: ${{ inputs.modo }}
         run: |
           if [ "$GITHUB_EVENT_NAME" != schedule ]; then
             today=$(TZ=America/Sao_Paulo date +%F)

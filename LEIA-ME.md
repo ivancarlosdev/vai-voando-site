@@ -26,3 +26,12 @@ Domínio principal: **www.vaivoandomoradadosol.com.br**
 ### vaivoandomoradadosol.com
 O GitHub aceita um só domínio por site. Na GoDaddy use **Encaminhamento de domínio**
 do `.com` para `https://www.vaivoandomoradadosol.com.br` (permanente, 301).
+
+## Instagram diário
+`.github/workflows/instagram-diario.yml` roda todo dia às 9h (Brasília) e alterna:
+- **Dia de ofertas** (19/12/2026 e a cada 2 dias): carrossel com 5 pacotes (3 nacionais + 2 internacionais),
+  um flyer por slide com preço do catálogo. Nenhum pacote se repete em 30 dias e o mesmo destino só volta
+  após 7 dias (3 dias se faltar opção). Se não houver 5 válidos, publica o carrossel de dicas.
+- **Dia de dicas**: carrossel com 3 atrações de um destino de `social/destinos.json`.
+Prévia sem publicar: Actions > Instagram diário via Meta > Run workflow (campo `modo`: ofertas ou dicas).
+Fontes Montserrat em `social/fonts/` (licença OFL).
