@@ -1,0 +1,87 @@
+{
+  "account": "vaivoando.moradadosol",
+  "date": "2026-12-18",
+  "tipo": "ofertas",
+  "slug": "gramadocomfouduetourvini",
+  "slugs": [
+    "gramadocomfouduetourvini",
+    "portodegalinhascommarago-2",
+    "jericoacoaracompasseiofu-2",
+    "uruguayescapadaamontevid",
+    "marrocoscomcidadesimperi"
+  ],
+  "destino": "Porto Alegre",
+  "destinos": [
+    "Porto Alegre",
+    "Recife",
+    "Jericoacoara",
+    "Montevidéu",
+    "Casablanca"
+  ],
+  "country": "Brasil",
+  "caption": "✈️ 5 oportunidades para viajar saindo de São Paulo\nArraste para o lado e veja os valores 👉\n\n1️⃣ Porto Alegre · 6 dias / 5 noites · Aéreo + Hotel\na partir de 15x de R$ 128 ou R$ 1.910 por pessoa + taxas · EXPERIÊNCIA FÁBRICA DOS SONHOS (UM INGRESSO GRÁTIS POR APTO)\n\n2️⃣ Recife · 8 dias / 7 noites · Aéreo + Hotel\na partir de 15x de R$ 215 ou R$ 3.220 por pessoa + taxas · ATÉ 41% OFF\n\n3️⃣ Jericoacoara · 8 dias / 7 noites · Aéreo + Hotel\na partir de 15x de R$ 181 ou R$ 2.710 por pessoa + taxas · ATÉ 27% OFF\n\n4️⃣ Montevidéu · 5 dias / 4 noites · Aéreo + Hotel\na partir de 15x de R$ 304 ou R$ 4.550 por pessoa + taxas · CARNAVAL\n\n5️⃣ Casablanca · 9 dias / 8 noites · Aéreo + Hotel\na partir de 15x de R$ 800 ou R$ 11.990 por pessoa + taxas\n\n💬 Comente o número da oferta que você quer ou chame no WhatsApp (16) 99142-0330\n🔗 www.vaivoandomoradadosol.com.br\n\nValores por pessoa, sujeitos a alteração e à disponibilidade. Taxas de embarque não incluídas.\n\n#VaiVoando #MoradaDoSolViagens #Araraquara #PacotesDeViagem #PortoAlegre #Recife #Jericoacoara #Montevidéu #Casablanca",
+  "ofertas": [
+    {
+      "slug": "gramadocomfouduetourvini",
+      "destino": "Porto Alegre",
+      "preco": 1910,
+      "parcela": "15x de R$ 128",
+      "taxas": "R$ 398,04",
+      "hotel": "Chocoland Hotel Gramado",
+      "saidas": [
+        "22/02/27",
+        "07/11/27",
+        "28/12/27"
+      ]
+    },
+    {
+      "slug": "portodegalinhascommarago-2",
+      "destino": "Recife",
+      "preco": 3220,
+      "parcela": "15x de R$ 215",
+      "taxas": "R$ 398,04",
+      "hotel": "Pousada Atlantic",
+      "saidas": [
+        "20/02/27",
+        "28/10/27",
+        "03/11/27"
+      ]
+    },
+    {
+      "slug": "jericoacoaracompasseiofu-2",
+      "destino": "Jericoacoara",
+      "preco": 2710,
+      "parcela": "15x de R$ 181",
+      "taxas": "R$ 398,04",
+      "hotel": "Pousada Mansomar",
+      "saidas": [
+        "20/02/27",
+        "19/10/27",
+        "30/11/27"
+      ]
+    },
+    {
+      "slug": "uruguayescapadaamontevid",
+      "destino": "Montevidéu",
+      "preco": 4550,
+      "parcela": "15x de R$ 304",
+      "taxas": "",
+      "hotel": "Hotel Alvear",
+      "saidas": [
+        "05/02/27"
+      ]
+    },
+    {
+      "slug": "marrocoscomcidadesimperi",
+      "destino": "Casablanca",
+      "preco": 11990,
+      "parcela": "15x de R$ 800",
+      "taxas": "",
+      "hotel": "HOTÉIS Marrocos com Cidades Imperiais",
+      "saidas": [
+        "11/06/27"
+      ]
+    }
+  ],
+  "link": "https://www.vaivoandomoradadosol.com.br/"
+}
