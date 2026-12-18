@@ -227,8 +227,9 @@ def flyer(p,im,o,logo,fotos):
         yy+=8
     allinc=[x.split('(')[0].split(':')[0].strip(' .-') for x in o['inclui']]
     transfer=any(x.lower().startswith(('transfer','tranfer','traslado')) for x in allinc)
-    allinc=[x.split('. ')[0].split(' - R$')[0].strip(' .-') for x in allinc]
-    passeios=[x for x in allinc if x and len(x)<=60 and not x.lower().startswith(('protect','passagem','hospedagem','noites de hosped','aéreo','aereo','transfer','tranfer','traslado','cobertura','atenção','atencao','obs','importante','taxa','seguro'))][:4]
+    import re as _re
+    allinc=[_re.sub(r'^[\d\s,.)-]+','',x.split('. ')[0].split(' - R$')[0]).strip(' .-') for x in allinc]
+    passeios=[x for x in allinc if x and len(x)<=60 and not x.lower().startswith(('protect','passagem','hospedagem','noites de hosped','aéreo','aereo','transfer','tranfer','traslado','cobertura','bilhete','voo','atenção','atencao','obs','importante','taxa','seguro'))][:4]
     while len(passeios)>1 and len(wrap(d,', '.join(passeios)+'.',CW,mfont('Medium',23)))>2:passeios.pop()
     if passeios:head('PASSEIOS INCLUSOS:' if len(passeios)>1 else 'INCLUI:');para(', '.join(passeios)+'.')
     if o['hotel']:
