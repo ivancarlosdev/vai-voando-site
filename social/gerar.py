@@ -356,18 +356,107 @@ def caption_dicas(p):
     s+=f'\n\n✈️ Veja os pacotes para {c} com saída de São Paulo. Confira os itens incluídos e confirme as datas com a agência.\nwww.vaivoandomoradadosol.com.br/?destino={urllib.parse.quote(key(c))}\n\n#VaiVoando #MoradaDoSolViagens #'+c.replace(' ','')
     if len(s)>2200:raise ValueError('Legenda excede limite')
     return s
-def story(slide):
-    from PIL import ImageFilter
+def preco_central(d,C,y,o,maxw,big,cor=YEL):
+    import re
+    d.text((C,y),'a partir de:',font=mfont('SemiBold',int(big*.3)),fill='white',anchor='mt')
+    whole,cents=money(o['preco']).split(',')
+    n=fit(d,whole+',00',maxw,big,40);fw,fc=mfont('Black',n),mfont('Black',int(n*.45))
+    w=d.textlength(whole,font=fw)+4+d.textlength(','+cents,font=fc);x=C-w/2;bl=y+int(big*.42)+int(n*.78)
+    d.text((x,bl),whole,font=fw,fill=cor,anchor='ls');d.text((x+d.textlength(whole,font=fw)+4,bl),','+cents,font=fc,fill=cor,anchor='ls')
+    y=bl+16
+    m=re.match(r'(\d+)\s*x\s*de\s*R\$\s*([\d\.,]+)',o['parcela'],re.I)
+    if m:
+        v=float(m.group(2).replace('.','').replace(',','.'))
+        parts=[('Ou ','SemiBold',.36),(m.group(1)+'x','Black',.46),(' de ','SemiBold',.36),(money(v),'Black',.46)]
+        k=big
+        while sum(d.textlength(t,font=mfont(w_,int(z*k))) for t,w_,z in parts)>maxw and k>40:k-=2
+        tw=sum(d.textlength(t,font=mfont(w_,int(z*k))) for t,w_,z in parts);x=C-tw/2;bl=y+int(.5*k)
+        for t,w_,z in parts:
+            f=mfont(w_,int(z*k));d.text((x,bl),t,font=f,fill='white',anchor='ls');x+=d.textlength(t,font=f)
+        y=bl+14
+    d.text((C,y),'por pessoa + taxas',font=mfont('SemiBold',int(big*.26)),fill='white',anchor='mt')
+    return y+int(big*.26)+10
+def gradiente(im,y0,y1,alpha,reverse=False):
+    W,H=im.size;m=Image.new('L',(1,H))
+    if reverse:m.putdata([int(alpha*max(0,min(1,(y1-y)/(y1-y0)))**1.4) if y<y1 else 0 for y in range(H)])
+    else:m.putdata([int(alpha*max(0,min(1,(y-y0)/(y1-y0)))**1.2) for y in range(H)])
+    im.paste(NAVY,(0,0,W,H),m.resize((W,H)))
+def cabecalho_destino(d,W,p,o,y):
+    anos=sorted({'20'+x[-2:] for x in o['saidas']}) or [str(now.year)]
+    cat='NACIONAL' if p['country']=='Brasil' else 'INTERNACIONAL'
+    parts=[('PACOTE ','white',None),(cat,NAVY,YEL),(' '+'/'.join(anos[:2]),'white',None)]
+    f=mfont('Black',46);tw=sum(d.textlength(t,font=f)+(28 if bg else 0) for t,_,bg in parts);x=(W-tw)/2
+    for t,fg,bg in parts:
+        w=d.textlength(t,font=f)
+        if bg:d.rectangle((x,y-4,x+w+28,y+54),fill=bg);x+=14
+        d.text((x,y),t,font=f,fill=fg,anchor='lt');x+=w+(14 if bg else 0)
+    y+=66;city=p['city'].upper();n=fit(d,city,1000,210,60);lines=[city]
+    if n<130 and ' ' in city:
+        ws=city.split();cut=min(range(1,len(ws)),key=lambda k:abs(len(' '.join(ws[:k]))-len(' '.join(ws[k:]))))
+        lines=[' '.join(ws[:cut]),' '.join(ws[cut:])];n=min(fit(d,l,1000,170,60) for l in lines)
+    for l in lines:
+        f=mfont('Black',n);d.text((W/2+5,y+6),l,font=f,fill=(0,6,25),anchor='mt');d.text((W/2,y),l,font=f,fill='white',anchor='mt');y+=int(n*.84)
+    info='  |  '.join(x for x in ('Saindo de '+o['origem'],duracao(o)) if x).upper()
+    f=mfont('Black',fit(d,info,880,34,20));w=d.textlength(info,font=f);y+=24
+    d.rectangle((W/2-w/2-22,y,W/2+w/2+22,y+f.size+20),fill=YEL);d.text((W/2,y+f.size/2+10),info,font=f,fill=NAVY,anchor='mm')
+    return y+f.size+20
+def story_oferta(p,o,fotos):
     W,H=1080,1920
-    bg=cover(slide,(W,H)).filter(ImageFilter.GaussianBlur(28))
-    bg=Image.blend(bg,Image.new('RGB',(W,H),NAVY),.55)
-    bg.paste(slide.resize((1080,1350)),(0,300))
-    d=ImageDraw.Draw(bg)
-    t='Responda este Story ou chame no WhatsApp'
-    d.text((W/2,1686),t,font=mfont('Bold',fit(d,t,960,34,22,'Bold')),fill='white',anchor='mt')
-    t='(16) 99142-0330'
-    d.text((W/2,1736),t,font=mfont('Black',46),fill=YEL,anchor='mt')
-    return bg
+    im=cover(fotos[0],(W,H),(.5,.38));gradiente(im,0,760,215,True)
+    d=ImageDraw.Draw(im)
+    yb=cabecalho_destino(d,W,p,o,236)
+    extras=[f for f in fotos[1:4] if f is not None][:2]
+    top=max(yb+40,700)
+    if extras:
+        spots=[((90,top+26),-6),((560,top),5)] if len(extras)>1 else [((320,top),-3)]
+        for img,((px,py),ang) in zip(extras,spots):
+            pol=polaroid(img,360,ang);im.paste(pol,(px,py),pol)
+    P=1130
+    pan=Image.new('RGB',(W,H-P));pd=ImageDraw.Draw(pan)
+    for yy in range(H-P):
+        t=yy/(H-P);pd.line((0,yy,W,yy),fill=(int(18-8*t),int(70-40*t),int(160-80*t)))
+    im.paste(pan,(0,P));d=ImageDraw.Draw(im)
+    y=P+28
+    if o['promo']:
+        t=o['promo'].upper();f=mfont('Black',34);w=d.textlength(t,font=f)
+        d.rectangle((W/2-w/2-24,y,W/2+w/2+24,y+56),fill=RED);d.text((W/2,y+28),t,font=f,fill='white',anchor='mm');y+=74
+    y=preco_central(d,W/2,y,o,900,118)+14
+    d.line((140,y,940,y),fill=(255,255,255,90),width=2);y+=18
+    linhas=[]
+    if o['hotel']:linhas.append(('HOSPEDAGEM: ',(f"{o['noites']} noites em " if o['noites']>0 else '')+o['hotel']+(' · '+o['regime'].lower() if o['regime'] and o['regime'] not in ('unique','Só hospedagem') else '')))
+    inc=itens(o)
+    if inc:linhas.append(('INCLUI: ',', '.join(inc[:3])))
+    for lab,txt in linhas:
+        n=28
+        while n>21 and d.textlength(lab,font=mfont('Black',n))+d.textlength(txt,font=mfont('SemiBold',n))>940:n-=1
+        f1,f2=mfont('Black',n),mfont('SemiBold',n)
+        while d.textlength(lab,font=f1)+d.textlength(txt,font=f2)>940 and len(txt)>10:txt=txt[:txt.rfind(' ',0,len(txt)-1)].rstrip(' ,·-')+'…'
+        w=d.textlength(lab,font=f1)+d.textlength(txt,font=f2);x=W/2-w/2
+        d.text((x,y),lab,font=f1,fill=YEL,anchor='lt');d.text((x+d.textlength(lab,font=f1),y),txt,font=f2,fill='white',anchor='lt');y+=n+16
+    yb=max(y+14,1600)
+    d.rounded_rectangle((90,yb,990,yb+84),radius=42,fill=YEL)
+    t='RESERVE: WHATSAPP (16) 99142-0330'
+    d.text((W/2,yb+42),t,font=mfont('Black',fit(d,t,820,38,24)),fill=NAVY,anchor='mm')
+    return im
+def story_dica(p,i,foto,o):
+    W,H=1080,1920
+    im=cover(foto,(W,H),(.5,.42));gradiente(im,0,420,170,True);gradiente(im,960,1500,240)
+    d=ImageDraw.Draw(im);city=p['city']
+    t=('DICA DE VIAGEM' if i else 'ROTEIRO')+'  |  '+city.upper();f=mfont('Black',30);w=d.textlength(t,font=f)
+    d.rectangle((W/2-w/2-24,236,W/2+w/2+24,292),fill=YEL);d.text((W/2,264),t,font=f,fill=NAVY,anchor='mm')
+    if i==0:tag,title,desc=p['country'].upper(),city,'3 paradas imperdíveis. Acompanhe nos próximos Stories.'
+    else:tag,title,desc=f'PARADA {i} DE 3',*p['tips'][2*i-2:2*i]
+    y=1210
+    tracked(d,(70,y),tag,mfont('ExtraBold',28),YEL,5,anchor='l');y+=50
+    n=fit(d,title,940,120,60);f=mfont('Black',n)
+    for l in wrap(d,title,940,f)[:2]:d.text((70,y),l,font=f,fill='white',anchor='lt');y+=int(n*1.05)
+    y+=10;fi=font(44,True)
+    for l in wrap(d,desc,940,fi)[:3]:d.text((70,y),l,font=fi,fill='white',anchor='lt');y+=56
+    if o:
+        y=max(y+24,1600);t='Pacote a partir de '+o['parcela'];f=mfont('Black',34);w=d.textlength(t,font=f)
+        d.rounded_rectangle((70,y,70+w+48,y+64),radius=32,fill=YEL);d.text((94,y+32),t,font=f,fill=NAVY,anchor='lm');y+=84
+    d.text((70,max(y,1690)),'Responda este Story ou chame no WhatsApp (16) 99142-0330',font=mfont('Bold',fit(d,'Responda este Story ou chame no WhatsApp (16) 99142-0330',940,30,20,'Bold')),fill='white',anchor='lt')
+    return im
 def salvar(folder,images,meta,stories=()):
     folder.mkdir(exist_ok=True,parents=True)
     preview=Image.new('RGB',(1350,338))
@@ -379,7 +468,7 @@ def salvar(folder,images,meta,stories=()):
         im.save(folder/f'story_0{i+1}.jpg',quality=90,optimize=True)
     meta['stories']=len(stories)
     (folder/'post.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding='utf8')
-def flyer_oferta(o,logo):
+def fotos_oferta(o):
     places={key(x['city']):x for x in read(base/'destinos.json')}
     cur=places.get(key(o['destino']))
     fotos=[]
@@ -390,15 +479,17 @@ def flyer_oferta(o,logo):
     if not fotos or fotos[0] is None:
         img=Image.open(io.BytesIO(get(host+o['capa'])));img.load()
         fotos=[img]+fotos[1:]
-    im=cover(fotos[0],(1080,1350))
-    p=dict(city=o['destino'],country='Brasil' if o['categoria']=='Nacional' else 'Exterior')
-    return flyer(p,im,o,logo,fotos)
+    return fotos,dict(city=o['destino'],country='Brasil' if o['categoria']=='Nacional' else 'Exterior')
+def flyer_oferta(o,logo,fotos=None):
+    if fotos is None:fotos,p=fotos_oferta(o)
+    else:p=dict(city=o['destino'],country='Brasil' if o['categoria']=='Nacional' else 'Exterior')
+    return flyer(p,cover(fotos[0],(1080,1350)),o,logo,fotos)
 def main():
     folder=out/date
     if (folder/'post.json').exists():raise RuntimeError('Já existe material desta data')
     logo=Image.open('docs/marca/logo.png').convert('RGBA').resize((160,160),Image.Resampling.LANCZOS)
     if dia_de_ofertas():
-        catalog=catalogo();lista=[];images=[]
+        catalog=catalogo();lista=[];images=[];stories=[]
         print('Dia de ofertas',flush=True)
         for o in escolher_ofertas(catalog)+escolher_ofertas(catalog,janela=3):
             if len(lista)==5:break
@@ -406,26 +497,30 @@ def main():
             if key(o['destino']) in {key(x['destino']) for x in lista}:continue
             try:
                 print('Preparando',o['destino'],o['parcela'],flush=True)
-                images.append(flyer_oferta(o,logo));lista.append(o)
+                fotos,pp=fotos_oferta(o)
+                images.append(flyer_oferta(o,logo,fotos));stories.append(story_oferta(pp,o,fotos));lista.append(o)
             except (ValueError,OSError) as e:print(e)
         if len(lista)<5:print('Ofertas insuficientes; publicando dicas',flush=True)
         else:
           meta=dict(account='vaivoando.moradadosol',date=date,tipo='ofertas',slug=lista[0]['slug'],slugs=[o['slug'] for o in lista],
               destino=lista[0]['destino'],destinos=[o['destino'] for o in lista],country='Brasil' if lista[0]['categoria']=='Nacional' else 'Exterior',
               caption=caption_ofertas(lista),ofertas=[{k:o[k] for k in ('slug','destino','preco','parcela','taxas','hotel','saidas')} for o in lista],link=host)
-          salvar(folder,images,meta,[story(im) for im in images]);return
+          salvar(folder,images,meta,stories);return
     options=select()
     print('Destinos elegíveis:',len(options),flush=True)
     for p,o in options[:6]:
         try:
             print('Preparando',p['city'],flush=True)
             text=caption(p)
-            images=[render(p,i,photo(a),logo) for i,a in enumerate(p['photos'])]
+            fotos=[photo(a) for a in p['photos']]
+            images=[render(p,i,f,logo) for i,f in enumerate(fotos)]
         except (ValueError,OSError) as e:
             print(e);continue
         meta=dict(account='vaivoando.moradadosol',date=date,tipo='dicas',slug=o['slug'],destino=p['city'],country=p['country'],caption=text,link=host+'?destino='+urllib.parse.quote(key(p['city'])))
-        try:ultimo=flyer_oferta(o,logo)
-        except (ValueError,OSError) as e:print('Flyer do Story indisponível:',e);ultimo=images[4]
-        salvar(folder,images,meta,[story(im) for im in images[:4]]+[story(ultimo)]);return
+        st=[story_dica(p,i,fotos[i],o) for i in range(4)]
+        try:
+            fo,pp=fotos_oferta(o);st.append(story_oferta(pp,o,fo))
+        except (ValueError,OSError) as e:print('Story de oferta indisponível:',e);st.append(story_dica(p,0,fotos[4],o))
+        salvar(folder,images,meta,st);return
     raise RuntimeError('Não há material válido para hoje')
 if __name__=='__main__':main()
