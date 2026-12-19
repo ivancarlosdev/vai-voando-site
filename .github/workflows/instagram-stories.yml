@@ -67,7 +67,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          node social/proximo_story.mjs
+          ESPERA=$(node social/proximo_story.mjs | sed -n 's/^ESPERA=//p')
+          test -n "$ESPERA"
           if [ "$ESPERA" = fim ]; then echo "Sequência de hoje encerrada"; exit 0; fi
           echo "Próximo Story em $((ESPERA/60)) minutos"
           sleep "$ESPERA"
