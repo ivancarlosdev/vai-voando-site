@@ -24,6 +24,7 @@ on:
     paths: ['.github/workflows/instagram-diario.yml', 'social/*']
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: instagram-morada-do-sol
   cancel-in-progress: false
@@ -119,3 +120,8 @@ jobs:
         env:
           META_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
         run: node social/publicar.mjs
+      - name: Iniciar a sequência de Stories do dia
+        if: env.PUBLICAR == 'true' && env.JA != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run instagram-stories.yml --ref main -f publicar=sim

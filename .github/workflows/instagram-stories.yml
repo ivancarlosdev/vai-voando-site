@@ -1,11 +1,16 @@
 name: Stories diários via Meta
 on:
-  schedule:
-    - cron: '10,30,50 12-23 * * *'
-    - cron: '10,30,50 0-1 * * *'
   workflow_dispatch:
+    inputs:
+      publicar:
+        description: 'Publicar de verdade? (sim = publica o próximo Story e continua a sequência do dia)'
+        required: false
+        default: 'não'
+        type: choice
+        options: ['não', 'sim']
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: instagram-stories-morada-do-sol
   cancel-in-progress: false
@@ -13,7 +18,9 @@ jobs:
   story:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 200
+    env:
+      DRY_RUN: ${{ inputs.publicar == 'sim' && 'no' || 'yes' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,7 +48,6 @@ jobs:
       - name: Publicar o próximo Story do dia
         env:
           META_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && 'yes' || 'no' }}
         run: node social/stories.mjs
       - name: Guardar registro do Story publicado
         if: always() && env.STORY_LOG != ''
@@ -55,3 +61,14 @@ jobs:
           git update-index --add -- "$STORY_LOG"
           c=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "Registro $STORY_LOG")
           git push origin "$c:refs/heads/instagram-stories"
+      - name: Esperar e encadear o próximo Story
+        if: env.DRY_RUN == 'no'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          node social/proximo_story.mjs
+          if [ "$ESPERA" = fim ]; then echo "Sequência de hoje encerrada"; exit 0; fi
+          echo "Próximo Story em $((ESPERA/60)) minutos"
+          sleep "$ESPERA"
+          gh workflow run instagram-stories.yml --ref main -f publicar=sim
