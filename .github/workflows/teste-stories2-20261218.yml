@@ -1,0 +1,79 @@
+name: Segundo teste de Stories em 18-12-2026
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/teste-stories2-20261218.yml']
+permissions:
+  contents: write
+concurrency:
+  group: instagram-stories-morada-do-sol
+  cancel-in-progress: false
+jobs:
+  testar:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == '1' && github.event.head_commit.message == 'Testar segundo Story em 18-12-2026'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            social
+            docs/marca
+      - name: Preparar ambiente e material de hoje
+        run: |
+          set -eu
+          test "$(TZ=America/Sao_Paulo date +%F)" = 2026-12-18
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-liberation2 python3-pil
+          git fetch --depth=1 origin refs/heads/instagram-media
+          echo "PREV=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+          git archive FETCH_HEAD | tar -x
+          test -f instagram/2026-12-18-extra/post.json
+      - name: Gerar os 5 Stories das ofertas publicadas hoje
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json,importlib.util
+          spec=importlib.util.spec_from_file_location('gerar','social/gerar.py');g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
+          extra=json.load(open('instagram/2026-12-18-extra/post.json'))
+          catalog=g.catalogo();pk={o['slug']:o for o in g.pacotes(catalog)}
+          n=0
+          for slug in extra['slugs']:
+              o=pk[slug];fotos,pp=g.fotos_oferta(o)
+              n+=1;g.story_oferta(pp,o,fotos).save(f'instagram/2026-12-18/story_0{n}.jpg',quality=90)
+              print('Story',n,o['destino'])
+          meta=json.load(open('instagram/2026-12-18/post.json'));meta['stories']=n
+          open('instagram/2026-12-18/post.json','w').write(json.dumps(meta,ensure_ascii=False,indent=2))
+          PY
+      - name: Hospedar os Stories
+        run: |
+          set -eu
+          export GIT_INDEX_FILE="$RUNNER_TEMP/media-index"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git read-tree "$PREV"
+          git update-index --add -- instagram/2026-12-18/story_0{1..5}.jpg instagram/2026-12-18/post.json
+          media=$(git commit-tree "$(git write-tree)" -p "$PREV" -m "Stories 2026-12-18")
+          git push origin "$media:refs/heads/instagram-media"
+          echo "MEDIA_SHA=$media" >> "$GITHUB_ENV"
+      - name: Buscar registro de Stories
+        run: |
+          git fetch --depth=1 origin refs/heads/instagram-stories
+          echo "LOG_PREV=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+          git archive FETCH_HEAD stories-log | tar -x
+          test -f stories-log/2026-12-18.json
+      - name: Publicar o próximo Story sem esperar o intervalo
+        env:
+          META_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          DRY_RUN: 'no'
+        run: |
+          sed -i 's/^const INTERVALO=150\*60000/const INTERVALO=0/' social/stories.mjs
+          grep -q '^const INTERVALO=0' social/stories.mjs
+          node social/stories.mjs
+      - name: Guardar registro do Story publicado
+        if: always() && env.STORY_LOG != ''
+        run: |
+          set -eu
+          export GIT_INDEX_FILE="$RUNNER_TEMP/log-index"
+          git read-tree "$LOG_PREV"
+          c=$(git update-index --add -- "$STORY_LOG" && git commit-tree "$(git write-tree)" -p "$LOG_PREV" -m "Registro $STORY_LOG")
+          git push origin "$c:refs/heads/instagram-stories"
