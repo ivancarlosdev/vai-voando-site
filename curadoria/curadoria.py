@@ -17,18 +17,26 @@ def ok_lic(m):
     if L.startswith('cc by') or L.startswith('cc0') or 'public domain' in L or L=='pd':return l,u
     return None
 def busca(q,n=4):
-    api='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',generator='search',gsrsearch=q+' filetype:bitmap',gsrnamespace=6,gsrlimit=30,prop='imageinfo',iiprop='url|size|mime|extmetadata',iiurlwidth=1280))
-    data=json.loads(get(api));pages=sorted(data.get('query',{}).get('pages',{}).values(),key=lambda p:p.get('index',99))
+    api='https://commons.wikimedia.org/w/api.php?'
+    data=json.loads(get(api+urllib.parse.urlencode(dict(action='query',format='json',list='search',srsearch=q+' filetype:bitmap',srnamespace=6,srlimit=40))))
+    titles=[x['title'] for x in data.get('query',{}).get('search',[])]
     out=[]
-    for p in pages:
-        ii=(p.get('imageinfo') or [{}])[0]
-        if ii.get('mime')!='image/jpeg' or ii.get('width',0)<1500 or ii.get('height',0)<900:continue
-        if ii['height']>ii['width']*1.15:continue
-        m=ii.get('extmetadata',{});lic=ok_lic(m)
-        if not lic:continue
-        a=html.unescape(re.sub('<[^>]+>','',m.get('Artist',{}).get('value','') or '')).strip() or 'Autor desconhecido'
-        out.append(dict(title=p['title'],author=a[:80],license=lic[0],licenseUrl=lic[1],url=ii['url'],thumb=ii.get('thumburl',ii['url']),page=ii.get('descriptionurl'),w=ii['width'],h=ii['height']))
+    for i in range(0,len(titles),8):
         if len(out)>=n:break
+        chunk=titles[i:i+8]
+        info=json.loads(get(api+urllib.parse.urlencode(dict(action='query',format='json',titles='|'.join(chunk),prop='imageinfo',iiprop='url|size|mime|extmetadata',iiurlwidth=1280))))
+        pages={p['title']:p for p in info.get('query',{}).get('pages',{}).values()}
+        for t in chunk:
+            p=pages.get(t) or {}
+            ii=(p.get('imageinfo') or [{}])[0]
+            if ii.get('mime')!='image/jpeg' or ii.get('width',0)<1500 or ii.get('height',0)<900:continue
+            if ii['height']>ii['width']*1.15:continue
+            m=ii.get('extmetadata',{});lic=ok_lic(m)
+            if not lic:continue
+            a=html.unescape(re.sub('<[^>]+>','',m.get('Artist',{}).get('value','') or '')).strip() or 'Autor desconhecido'
+            out.append(dict(title=t,author=a[:80],license=lic[0],licenseUrl=lic[1],url=ii['url'],thumb=ii.get('thumburl',ii['url']),page=ii.get('descriptionurl'),w=ii['width'],h=ii['height']))
+            if len(out)>=n:break
+        time.sleep(.5)
     return out
 res={}
 font=ImageFont.truetype('social/fonts/Montserrat-Bold.ttf',22)
