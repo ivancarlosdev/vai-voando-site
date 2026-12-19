@@ -5,7 +5,7 @@ on:
     - cron: '30 0-1 * * *'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: instagram-stories-morada-do-sol
   cancel-in-progress: false
@@ -29,8 +29,29 @@ jobs:
             test "$?" = 2
             echo "Sem material publicado ainda"
           fi
+      - name: Buscar registro de Stories
+        run: |
+          if git ls-remote --exit-code --heads origin instagram-stories; then
+            git fetch --depth=1 origin refs/heads/instagram-stories
+            echo "LOG_PREV=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+            git archive FETCH_HEAD stories-log | tar -x
+          else
+            test "$?" = 2
+          fi
       - name: Publicar o próximo Story do dia
         env:
           META_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && 'yes' || 'no' }}
         run: node social/stories.mjs
+      - name: Guardar registro do Story publicado
+        if: always() && env.STORY_LOG != ''
+        run: |
+          set -eu
+          export GIT_INDEX_FILE="$RUNNER_TEMP/log-index"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          parents=()
+          if [ -n "${LOG_PREV:-}" ]; then git read-tree "$LOG_PREV"; parents=(-p "$LOG_PREV"); fi
+          git update-index --add -- "$STORY_LOG"
+          c=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "Registro $STORY_LOG")
+          git push origin "$c:refs/heads/instagram-stories"

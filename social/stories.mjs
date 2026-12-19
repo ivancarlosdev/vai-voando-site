@@ -22,8 +22,8 @@ async function hoje(){
  check(Array.isArray(st.data),'Sem acesso aos Stories')
  return st.data.filter(s=>day(s.timestamp)===today).map(s=>Date.parse(s.timestamp)).sort((a,b)=>a-b)
 }
-const feitos=await hoje()
-console.log('Acesso aos Stories confirmado. Publicados hoje:',feitos.length)
+const visiveis=await hoje()
+console.log('Acesso aos Stories confirmado. Stories no ar hoje (inclui manuais):',visiveis.length)
 const file=dir+'/post.json'
 if(!fs.existsSync(file)){console.log('Sem material para hoje');process.exit(0)}
 const meta=JSON.parse(fs.readFileSync(file,'utf8'))
@@ -31,7 +31,11 @@ check(meta.date===today&&meta.account===user,'Dados inválidos')
 const total=Number(meta.stories)||0
 if(!total){console.log('Material de hoje sem Stories');process.exit(0)}
 check(total<=5,'Stories demais')
-console.log('Previstos para hoje:',total)
+const logFile='stories-log/'+today+'.json'
+const log=fs.existsSync(logFile)?JSON.parse(fs.readFileSync(logFile,'utf8')):[]
+check(Array.isArray(log),'Registro inválido')
+const feitos=log.map(x=>Date.parse(x.at)).sort((a,b)=>a-b)
+console.log('Stories automáticos hoje:',feitos.length,'de',total)
 if(feitos.length>=total){console.log('Stories de hoje concluídos');process.exit(0)}
 if(feitos.length&&Date.now()-feitos.at(-1)<INTERVALO){console.log('Aguardando intervalo entre Stories');process.exit(0)}
 const n=feitos.length+1, path=dir+'/story_0'+n+'.jpg'
@@ -51,8 +55,10 @@ for(let i=0;i<24&&!pronto;i++){
  else check(s.status_code==='IN_PROGRESS','Falha ao preparar mídia')
 }
 check(pronto,'Tempo esgotado')
-const depois=await hoje()
-check(depois.length===feitos.length,'Outro Story saiu enquanto preparava; não repetir')
 const post=await graph(id+'/media_publish',{creation_id:c.id})
 check(/^\d+$/.test(post.id),'Verificar publicação antes de repetir')
+log.push({n,id:post.id,at:new Date().toISOString()})
+fs.mkdirSync('stories-log',{recursive:true})
+fs.writeFileSync(logFile,JSON.stringify(log,null,1))
+fs.writeFileSync(process.env.GITHUB_ENV||'/dev/null','STORY_LOG='+logFile+'\n',{flag:'a'})
 console.log('Story',n,'publicado',post.id)
