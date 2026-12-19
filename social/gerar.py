@@ -356,6 +356,12 @@ def caption_dicas(p):
     s+=f'\n\n✈️ Veja os pacotes para {c} com saída de São Paulo. Confira os itens incluídos e confirme as datas com a agência.\nwww.vaivoandomoradadosol.com.br/?destino={urllib.parse.quote(key(c))}\n\n#VaiVoando #MoradaDoSolViagens #'+c.replace(' ','')
     if len(s)>2200:raise ValueError('Legenda excede limite')
     return s
+def selo(d,txt,maxw,n=34,mn=22):
+    t=txt.split('(')[0].strip(' -:').upper()
+    while n>mn and d.textlength(t,font=mfont('Black',n))>maxw:n-=1
+    f=mfont('Black',n)
+    while d.textlength(t,font=f)>maxw and ' ' in t:t=t[:t.rfind(' ')].rstrip(' ,-:')+'…'
+    return t,f
 def preco_central(d,C,y,o,maxw,big,cor=YEL):
     import re
     d.text((C,y),'a partir de:',font=mfont('SemiBold',int(big*.3)),fill='white',anchor='mt')
@@ -406,12 +412,12 @@ def story_oferta(p,o,fotos):
     d=ImageDraw.Draw(im)
     yb=cabecalho_destino(d,W,p,o,236)
     extras=[f for f in fotos[1:4] if f is not None][:2]
-    top=max(yb+40,700)
+    top=max(yb+30,660)
     pols=[]
     if extras:
-        spots=[((90,top+26),-6),((560,top),5)] if len(extras)>1 else [((320,top),-3)]
-        pols=[(polaroid(img,360,ang),px,py) for img,((px,py),ang) in zip(extras,spots)]
-    P=1130
+        spots=[((150,top+22),-6),((580,top),5)] if len(extras)>1 else [((370,top),-3)]
+        pols=[(polaroid(img,300,ang),px,py) for img,((px,py),ang) in zip(extras,spots)]
+    P=1040
     pan=Image.new('RGB',(W,H-P));pd=ImageDraw.Draw(pan)
     for yy in range(H-P):
         t=yy/(H-P);pd.line((0,yy,W,yy),fill=(int(18-8*t),int(70-40*t),int(160-80*t)))
@@ -421,10 +427,11 @@ def story_oferta(p,o,fotos):
     d=ImageDraw.Draw(im)
     y=fundo
     if o['promo']:
-        t=o['promo'].upper();f=mfont('Black',34);w=d.textlength(t,font=f)
-        d.rectangle((W/2-w/2-24,y,W/2+w/2+24,y+56),fill=RED);d.text((W/2,y+28),t,font=f,fill='white',anchor='mm');y+=74
-    y=preco_central(d,W/2,y,o,900,118)+14
-    d.line((140,y,940,y),fill=(255,255,255,90),width=2);y+=18
+        t,f=selo(d,o['promo'],900,32)
+        w=d.textlength(t,font=f)
+        d.rectangle((W/2-w/2-24,y,W/2+w/2+24,y+52),fill=RED);d.text((W/2,y+26),t,font=f,fill='white',anchor='mm');y+=66
+    y=preco_central(d,W/2,y,o,900,100)+12
+    d.line((140,y,940,y),fill=(255,255,255,90),width=2);y+=14
     linhas=[]
     if o['hotel']:linhas.append(('HOSPEDAGEM: ',(f"{o['noites']} noites em " if o['noites']>0 else '')+o['hotel']+(' · '+o['regime'].lower() if o['regime'] and o['regime'] not in ('unique','Só hospedagem') else '')))
     inc=itens(o)
@@ -435,30 +442,30 @@ def story_oferta(p,o,fotos):
         f1,f2=mfont('Black',n),mfont('SemiBold',n)
         while d.textlength(lab,font=f1)+d.textlength(txt,font=f2)>940 and len(txt)>10:txt=txt[:txt.rfind(' ',0,len(txt)-1)].rstrip(' ,·-')+'…'
         w=d.textlength(lab,font=f1)+d.textlength(txt,font=f2);x=W/2-w/2
-        d.text((x,y),lab,font=f1,fill=YEL,anchor='lt');d.text((x+d.textlength(lab,font=f1),y),txt,font=f2,fill='white',anchor='lt');y+=n+16
-    yb=max(y+14,1600)
-    d.rounded_rectangle((90,yb,990,yb+84),radius=42,fill=YEL)
+        d.text((x,y),lab,font=f1,fill=YEL,anchor='lt');d.text((x+d.textlength(lab,font=f1),y),txt,font=f2,fill='white',anchor='lt');y+=n+12
+    yb=y+10
+    d.rounded_rectangle((90,yb,990,yb+76),radius=38,fill=YEL)
     t='RESERVE: WHATSAPP (16) 99142-0330'
-    d.text((W/2,yb+42),t,font=mfont('Black',fit(d,t,820,38,24)),fill=NAVY,anchor='mm')
+    d.text((W/2,yb+38),t,font=mfont('Black',fit(d,t,820,38,24)),fill=NAVY,anchor='mm')
     return im
 def story_dica(p,i,foto,o):
     W,H=1080,1920
-    im=cover(foto,(W,H),(.5,.42));gradiente(im,0,420,170,True);gradiente(im,960,1500,240)
+    im=cover(foto,(W,H),(.5,.42));gradiente(im,0,420,170,True);gradiente(im,780,1320,240)
     d=ImageDraw.Draw(im);city=p['city']
     t=('DICA DE VIAGEM' if i else 'ROTEIRO')+'  |  '+city.upper();f=mfont('Black',30);w=d.textlength(t,font=f)
     d.rectangle((W/2-w/2-24,236,W/2+w/2+24,292),fill=YEL);d.text((W/2,264),t,font=f,fill=NAVY,anchor='mm')
     if i==0:tag,title,desc=p['country'].upper(),city,'3 paradas imperdíveis. Acompanhe nos próximos Stories.'
     else:tag,title,desc=f'PARADA {i} DE 3',*p['tips'][2*i-2:2*i]
-    y=1210
+    y=1030
     tracked(d,(70,y),tag,mfont('ExtraBold',28),YEL,5,anchor='l');y+=50
     n=fit(d,title,940,120,60);f=mfont('Black',n)
     for l in wrap(d,title,940,f)[:2]:d.text((70,y),l,font=f,fill='white',anchor='lt');y+=int(n*1.05)
     y+=10;fi=font(44,True)
     for l in wrap(d,desc,940,fi)[:3]:d.text((70,y),l,font=fi,fill='white',anchor='lt');y+=56
     if o:
-        y=max(y+24,1600);t='Pacote a partir de '+o['parcela'];f=mfont('Black',34);w=d.textlength(t,font=f)
+        y=y+24;t='Pacote a partir de '+o['parcela'];f=mfont('Black',34);w=d.textlength(t,font=f)
         d.rounded_rectangle((70,y,70+w+48,y+64),radius=32,fill=YEL);d.text((94,y+32),t,font=f,fill=NAVY,anchor='lm');y+=84
-    d.text((70,max(y,1690)),'Responda este Story ou chame no WhatsApp (16) 99142-0330',font=mfont('Bold',fit(d,'Responda este Story ou chame no WhatsApp (16) 99142-0330',940,30,20,'Bold')),fill='white',anchor='lt')
+    d.text((70,y+6),'Responda este Story ou chame no WhatsApp (16) 99142-0330',font=mfont('Bold',fit(d,'Responda este Story ou chame no WhatsApp (16) 99142-0330',940,30,20,'Bold')),fill='white',anchor='lt')
     return im
 def salvar(folder,images,meta,stories=()):
     folder.mkdir(exist_ok=True,parents=True)
