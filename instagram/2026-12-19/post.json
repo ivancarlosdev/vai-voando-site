@@ -1,0 +1,88 @@
+{
+  "account": "vaivoando.moradadosol",
+  "date": "2026-12-19",
+  "tipo": "ofertas",
+  "slug": "joaopessoacompordosol",
+  "slugs": [
+    "joaopessoacompordosol",
+    "fortalezacomtransferinou",
+    "gramadoexperiencianocast",
+    "europareveillon2027emmil",
+    "europareveillon2027emfra"
+  ],
+  "destino": "João Pessoa",
+  "destinos": [
+    "João Pessoa",
+    "Fortaleza",
+    "Gramado",
+    "Milão",
+    "Frankfurt"
+  ],
+  "country": "Brasil",
+  "caption": "✈️ 5 oportunidades para viajar saindo de São Paulo\nArraste para o lado e veja os valores 👉\n\n1️⃣ João Pessoa · 6 dias / 5 noites · Aéreo + Hotel\na partir de 15x de R$ 168 ou R$ 2.510 por pessoa + taxas · ATÉ 15% OFF\n\n2️⃣ Fortaleza · 7 dias / 6 noites · Pacote\na partir de 15x de R$ 136 ou R$ 2.040 por pessoa + taxas · ATÉ 15% OFF\n\n3️⃣ Gramado · 5 dias / 4 noites · Aéreo + Hotel\na partir de 14x de R$ 106 ou R$ 1.480 por pessoa + taxas · ATÉ 30% OFF\n\n4️⃣ Milão · 6 dias / 5 noites · Aéreo + Hotel\na partir de 15x de R$ 1.059 ou R$ 15.880 por pessoa + taxas\n\n5️⃣ Frankfurt · 7 dias / 6 noites · Aéreo + Hotel\na partir de 15x de R$ 905 ou R$ 13.570 por pessoa + taxas\n\n💬 Comente o número da oferta que você quer ou chame no WhatsApp (16) 99142-0330\n🔗 www.vaivoandomoradadosol.com.br\n\nValores por pessoa, sujeitos a alteração e à disponibilidade. Taxas de embarque não incluídas.\n\n#VaiVoando #MoradaDoSolViagens #Araraquara #PacotesDeViagem #JoãoPessoa #Fortaleza #Gramado #Milão #Frankfurt",
+  "ofertas": [
+    {
+      "slug": "joaopessoacompordosol",
+      "destino": "João Pessoa",
+      "preco": 2510,
+      "parcela": "15x de R$ 168",
+      "taxas": "R$ 398,04",
+      "hotel": "Smart Hotel - João Pessoa",
+      "saidas": [
+        "11/03/27",
+        "13/11/27",
+        "09/04/28"
+      ]
+    },
+    {
+      "slug": "fortalezacomtransferinou",
+      "destino": "Fortaleza",
+      "preco": 2040,
+      "parcela": "15x de R$ 136",
+      "taxas": "R$ 398,04",
+      "hotel": "Atlas Beach Hotel Grupo GR",
+      "saidas": [
+        "24/02/27",
+        "30/03/27",
+        "02/04/27"
+      ]
+    },
+    {
+      "slug": "gramadoexperiencianocast",
+      "destino": "Gramado",
+      "preco": 1480,
+      "parcela": "14x de R$ 106",
+      "taxas": "R$ 398,04",
+      "hotel": "Hotel Laghetto Siena",
+      "saidas": [
+        "07/01/27",
+        "03/02/27",
+        "12/02/27"
+      ]
+    },
+    {
+      "slug": "europareveillon2027emmil",
+      "destino": "Milão",
+      "preco": 15880,
+      "parcela": "15x de R$ 1.059",
+      "taxas": "",
+      "hotel": "Worldhotel Casati 18",
+      "saidas": [
+        "28/12/26"
+      ]
+    },
+    {
+      "slug": "europareveillon2027emfra",
+      "destino": "Frankfurt",
+      "preco": 13570,
+      "parcela": "15x de R$ 905",
+      "taxas": "",
+      "hotel": "Novotel Frankfurt City",
+      "saidas": [
+        "28/12/26"
+      ]
+    }
+  ],
+  "link": "https://www.vaivoandomoradadosol.com.br/",
+  "stories": 5
+}
