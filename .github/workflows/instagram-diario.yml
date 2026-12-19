@@ -2,12 +2,23 @@ name: Instagram diário via Meta
 on:
   schedule:
     - cron: '0 12 * * *'
+    - cron: '0 13 * * *'
+    - cron: '0 14 * * *'
+    - cron: '0 15 * * *'
+    - cron: '0 16 * * *'
+    - cron: '0 18 * * *'
   workflow_dispatch:
     inputs:
       modo:
-        description: 'Forçar tipo de post na prévia (ofertas ou dicas). Vazio = alternância automática'
+        description: 'Forçar tipo de post (ofertas ou dicas). Vazio = alternância automática'
         required: false
         default: ''
+      publicar:
+        description: 'Publicar de verdade? (sim = publica o post de hoje se ainda não saiu)'
+        required: false
+        default: 'não'
+        type: choice
+        options: ['não', 'sim']
   push:
     branches: [main]
     paths: ['.github/workflows/instagram-diario.yml', 'social/*']
@@ -21,6 +32,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    env:
+      PUBLICAR: ${{ github.event_name == 'schedule' || inputs.publicar == 'sim' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,11 +53,25 @@ jobs:
           else
             test "$?" = 2
           fi
+      - name: Verificar se o post de hoje já saiu
+        env:
+          META_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          today=$(TZ=America/Sao_Paulo date +%F)
+          if [ "$PUBLICAR" = true ] && [ -f "instagram/$today/post.json" ]; then
+            if node social/ja_publicou.mjs; then
+              echo "JA=1" >> "$GITHUB_ENV"; echo "Post de hoje já publicado. Nada a fazer."
+            else
+              echo "REUSAR=1" >> "$GITHUB_ENV"; echo "DIA=$today" >> "$GITHUB_ENV"; echo "MEDIA_SHA=$PREV" >> "$GITHUB_ENV"
+              echo "Material de hoje pronto e ainda não publicado. Reaproveitando."
+            fi
+          fi
       - name: Selecionar pacote e montar os cinco slides
+        if: env.JA != '1' && env.REUSAR != '1'
         env:
           MODO: ${{ inputs.modo }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" != schedule ]; then
+          if [ "$PUBLICAR" != true ]; then
             today=$(TZ=America/Sao_Paulo date +%F)
             if [ -d "instagram/$today" ]; then
               mv "instagram/$today" "$RUNNER_TEMP/material-publicado"
@@ -53,17 +80,20 @@ jobs:
           /usr/bin/python3 social/gerar.py
           echo "DIA=$(TZ=America/Sao_Paulo date +%F)" >> "$GITHUB_ENV"
       - name: Validar perfil, catálogo e leitura da Meta sem publicar
+        if: env.JA != '1'
         env:
           META_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           DRY_RUN: 'yes'
         run: node social/publicar.mjs
       - name: Disponibilizar prévia
+        if: env.JA != '1' && env.REUSAR != '1'
         uses: actions/upload-artifact@v4
         with:
           name: previa
           path: previa.jpg
           retention-days: 1
       - name: Hospedar somente material final em branch separada
+        if: env.JA != '1' && env.REUSAR != '1'
         run: |
           set -eu
           export GIT_INDEX_FILE="$RUNNER_TEMP/media-index"
@@ -78,14 +108,14 @@ jobs:
           git update-index --add -- "instagram/$DIA/"0{1..5}.jpg "instagram/$DIA/"story_0{1..5}.jpg "instagram/$DIA/post.json"
           media=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "Carrossel $DIA")
           test "$(git ls-tree -r --name-only "$media" "instagram/$DIA" | wc -l)" -eq 11
-          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+          if [ "$PUBLICAR" = true ]; then
             git push origin "$media:refs/heads/instagram-media"
           else
             git push --dry-run origin "$media:refs/heads/instagram-media"
           fi
           echo "MEDIA_SHA=$media" >> "$GITHUB_ENV"
       - name: Publicar um carrossel na conta verificada
-        if: github.event_name == 'schedule'
+        if: env.PUBLICAR == 'true' && env.JA != '1'
         env:
           META_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
         run: node social/publicar.mjs
