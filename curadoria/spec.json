@@ -1,0 +1,19 @@
+[
+{"city":"Recife","slots":["Recife Antigo aerial","Marco Zero Recife","Instituto Ricardo Brennand","Praia de Boa Viagem Recife","Olinda Pernambuco"]},
+{"city":"Ilhéus","slots":["Ilhéus Bahia","Catedral de São Sebastião Ilhéus","Casa de Cultura Jorge Amado Ilhéus","Itacaré praia","Ilhéus praia"]},
+{"city":"Fortaleza","slots":["Fortaleza Ceará orla","Ponte dos Ingleses Fortaleza","Theatro José de Alencar","Cumbuco","Praia de Iracema"]},
+{"city":"Jericoacoara","slots":["Jericoacoara","Pedra Furada Jericoacoara","Duna do Pôr do Sol Jericoacoara","Lagoa do Paraíso Jijoca","Jericoacoara praia"]},
+{"city":"Balneário Camboriú","slots":["Balneário Camboriú","Unipraias Balneário Camboriú","Cristo Luz Balneário Camboriú","Beto Carrero World","Praia de Laranjeiras Balneário Camboriú"]},
+{"city":"Aracaju","slots":["Aracaju","Orla de Atalaia Aracaju","Cânion do Xingó","Mangue Seco","Aracaju praia"]},
+{"city":"Caldas Novas","slots":["Caldas Novas","Parque Estadual da Serra de Caldas Novas","Rio Quente Goiás","Lago Corumbá Caldas Novas","Caldas Novas Goiás"]},
+{"city":"Bonito","slots":["Bonito Mato Grosso do Sul","Gruta do Lago Azul","Rio da Prata Bonito","Buraco das Araras","Bonito MS rio"]},
+{"city":"Gramado","slots":["Gramado Rio Grande do Sul","Lago Negro Gramado","Rua Coberta Gramado","Cascata do Caracol","Canela Rio Grande do Sul catedral"]},
+{"city":"Punta Cana","slots":["Punta Cana beach","Bávaro beach","Isla Saona","Hoyo Azul Punta Cana","Punta Cana"]},
+{"city":"Nova York","slots":["Manhattan skyline","Times Square","Central Park","Brooklyn Bridge","New York City"]},
+{"city":"Cancún","slots":["Cancún hotel zone beach","Cancún beach","Chichén Itzá El Castillo","Isla Mujeres Playa Norte","Cancún"]},
+{"city":"Aruba","slots":["Aruba beach","Eagle Beach Aruba","Arikok National Park","Oranjestad Aruba","Palm Beach Aruba"]},
+{"city":"Curaçao","slots":["Willemstad Curaçao","Handelskade Willemstad","Queen Emma Bridge","Playa Kenepa Curaçao","Curaçao beach"]},
+{"city":"Machu Picchu","slots":["Machu Picchu","Machu Picchu panorama","Ollantaytambo","Plaza de Armas Cusco","Sacred Valley Peru"]},
+{"city":"Ushuaia","slots":["Ushuaia","Les Eclaireurs lighthouse Beagle","Tierra del Fuego National Park Lapataia","Tren del Fin del Mundo","Ushuaia bay"]},
+{"city":"Los Angeles","slots":["Los Angeles skyline","Hollywood Sign","Hollywood Walk of Fame","Santa Monica Pier","Griffith Observatory"]}
+]

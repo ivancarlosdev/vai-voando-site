@@ -1,0 +1,33 @@
+name: Curadoria de fotos de destinos
+on:
+  push:
+    branches: [main]
+    paths: ['curadoria/spec.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            curadoria
+            social/fonts
+      - name: Buscar candidatas
+        run: |
+          set -eu
+          sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil
+          mkdir -p curadoria/out
+          /usr/bin/python3 curadoria/curadoria.py
+      - name: Publicar folhas na branch curadoria
+        run: |
+          set -eu
+          export GIT_INDEX_FILE="$RUNNER_TEMP/idx"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f curadoria/out
+          c=$(git commit-tree "$(git write-tree)" -m "Curadoria $(date +%F)")
+          git push -f origin "$c:refs/heads/curadoria"
