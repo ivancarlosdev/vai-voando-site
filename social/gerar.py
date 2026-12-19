@@ -19,10 +19,21 @@ def catalogo():
     age=(now-dt.datetime.fromisoformat(catalog['geradoEm'].replace('Z','+00:00'))).total_seconds()
     if not -900<age<129600: raise ValueError('Catálogo desatualizado')
     return catalog
+ALIAS={'navegantes':'Balneário Camboriú','newark':'Nova York','campo grande':'Bonito','cancun':'Cancún'}
+def nome_destino(p):
+    import re
+    d=re.sub(r'\s*\([A-Za-z]{3}\)\s*$','',p.get('destino') or '').strip()
+    if not d:return ''
+    if d.isupper():d=' '.join(w.lower() if w in ('DE','DO','DA','DOS','DAS','E') else w.capitalize() for w in d.split())
+    k=key(d)
+    if k=='porto alegre':
+        txt=(p.get('nome','')+' '+' '.join(h.get('nome','') for o in p.get('origens',[]) for h in o.get('hoteis',[]))).lower()
+        if 'gramado' in txt or 'canela' in txt:return 'Gramado'
+    return ALIAS.get(k,d)
 def pacotes(catalog):
     res=[]
     for p in catalog['pacotes']:
-        if p.get('evento') or not p.get('slug'):continue
+        if p.get('evento') or not p.get('slug') or not nome_destino(p):continue
         best=None
         for o in p['origens']:
             if not (o.get('iata') in ['GRU','CGH'] or o.get('cidade')=='São Paulo'):continue
@@ -32,7 +43,7 @@ def pacotes(catalog):
             h=min(hotels,key=lambda h:h['preco'])
             if best and best['preco']<=h['preco']:continue
             ini,fim=(dt.date.fromisoformat(x) for x in future[0][:2])
-            best=dict(slug=p['slug'],destino=p['destino'],categoria=p.get('categoria') or 'Nacional',capa=p.get('capa',''),nome=p.get('nome',''),
+            best=dict(slug=p['slug'],destino=nome_destino(p),categoria=p.get('categoria') or 'Nacional',capa=p.get('capa',''),nome=p.get('nome',''),
                 preco=h['preco'],parcela=h['parcela'],taxas=o.get('taxas',''),hotel=h.get('nome',''),regime=h.get('regime',''),promo=h.get('promo',''),
                 noites=(fim-ini).days,saidas=[dt.date.fromisoformat(x[0]).strftime('%d/%m/%y') for x in future[:3]],inclui=p.get('inclui',[]),
                 origem=f"{o.get('cidade','São Paulo')} ({o['iata'].upper()})" if str(o.get('iata','')).isalpha() and len(o['iata'])==3 else o.get('cidade','São Paulo'))
