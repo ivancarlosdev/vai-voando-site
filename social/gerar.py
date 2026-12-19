@@ -407,16 +407,19 @@ def story_oferta(p,o,fotos):
     yb=cabecalho_destino(d,W,p,o,236)
     extras=[f for f in fotos[1:4] if f is not None][:2]
     top=max(yb+40,700)
+    pols=[]
     if extras:
         spots=[((90,top+26),-6),((560,top),5)] if len(extras)>1 else [((320,top),-3)]
-        for img,((px,py),ang) in zip(extras,spots):
-            pol=polaroid(img,360,ang);im.paste(pol,(px,py),pol)
+        pols=[(polaroid(img,360,ang),px,py) for img,((px,py),ang) in zip(extras,spots)]
     P=1130
     pan=Image.new('RGB',(W,H-P));pd=ImageDraw.Draw(pan)
     for yy in range(H-P):
         t=yy/(H-P);pd.line((0,yy,W,yy),fill=(int(18-8*t),int(70-40*t),int(160-80*t)))
-    im.paste(pan,(0,P));d=ImageDraw.Draw(im)
-    y=P+28
+    im.paste(pan,(0,P))
+    fundo=P+28
+    for pol,px,py in pols:im.paste(pol,(px,py),pol);fundo=max(fundo,py+pol.height-14)
+    d=ImageDraw.Draw(im)
+    y=fundo
     if o['promo']:
         t=o['promo'].upper();f=mfont('Black',34);w=d.textlength(t,font=f)
         d.rectangle((W/2-w/2-24,y,W/2+w/2+24,y+56),fill=RED);d.text((W/2,y+28),t,font=f,fill='white',anchor='mm');y+=74
