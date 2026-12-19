@@ -22,7 +22,7 @@ jobs:
           set -eu
           sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil fonts-liberation2
           mkdir -p curadoria/out
-          /usr/bin/python3 curadoria/validar.py 'Recife,Ilhéus,Fortaleza,Jericoacoara,Balneário Camboriú,Aracaju,Caldas Novas,Bonito,Gramado,Punta Cana,Nova York,Cancún,Aruba,Curaçao,Machu Picchu,Ushuaia,Los Angeles'
+          /usr/bin/python3 curadoria/validar.py 'Ushuaia,Nova York'
       - name: Publicar folhas na branch curadoria
         run: |
           set -eu

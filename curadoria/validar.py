@@ -14,3 +14,4 @@ for c in novos:
     for i,im in enumerate(ims):s.paste(im.resize((270,338)),(270*i,0))
     s.save(f'curadoria/out/valida_{c}.jpg',quality=85);print('ok',c,flush=True)
 print('falhas',falhas)
+# rev 2
