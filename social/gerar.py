@@ -411,12 +411,17 @@ def story_oferta(p,o,fotos):
     im=cover(fotos[0],(W,H),(.5,.38));gradiente(im,0,760,215,True)
     d=ImageDraw.Draw(im)
     yb=cabecalho_destino(d,W,p,o,236)
+    if o['saidas']:
+        t='PRÓXIMAS SAÍDAS:  '+'  |  '.join(o['saidas'][:3])
+        f=mfont('ExtraBold',fit(d,t,960,32,20,'ExtraBold'))
+        d.text((W/2+3,yb+20),t,font=f,fill=(0,6,25),anchor='mt');d.text((W/2,yb+17),t,font=f,fill='white',anchor='mt')
+        yb+=17+f.size
     extras=[f for f in fotos[1:4] if f is not None][:2]
-    top=max(yb+30,660)
+    top=max(yb+26,660)
     pols=[]
     if extras:
-        spots=[((150,top+22),-6),((580,top),5)] if len(extras)>1 else [((370,top),-3)]
-        pols=[(polaroid(img,300,ang),px,py) for img,((px,py),ang) in zip(extras,spots)]
+        spots=[((200,top+18),-6),((600,top),5)] if len(extras)>1 else [((400,top),-3)]
+        pols=[(polaroid(img,250,ang),px,py) for img,((px,py),ang) in zip(extras,spots)]
     P=1040
     pan=Image.new('RGB',(W,H-P));pd=ImageDraw.Draw(pan)
     for yy in range(H-P):
@@ -430,7 +435,7 @@ def story_oferta(p,o,fotos):
         t,f=selo(d,o['promo'],900,32)
         w=d.textlength(t,font=f)
         d.rectangle((W/2-w/2-24,y,W/2+w/2+24,y+52),fill=RED);d.text((W/2,y+26),t,font=f,fill='white',anchor='mm');y+=66
-    y=preco_central(d,W/2,y,o,900,100)+12
+    y=preco_central(d,W/2,y,o,900,90)+8
     d.line((140,y,940,y),fill=(255,255,255,90),width=2);y+=14
     linhas=[]
     if o['hotel']:linhas.append(('HOSPEDAGEM: ',(f"{o['noites']} noites em " if o['noites']>0 else '')+o['hotel']+(' · '+o['regime'].lower() if o['regime'] and o['regime'] not in ('unique','Só hospedagem') else '')))
