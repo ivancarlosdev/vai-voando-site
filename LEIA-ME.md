@@ -35,3 +35,9 @@ do `.com` para `https://www.vaivoandomoradadosol.com.br` (permanente, 301).
 - **Dia de dicas**: carrossel com 3 atrações de um destino de `social/destinos.json`.
 Prévia sem publicar: Actions > Instagram diário via Meta > Run workflow (campo `modo`: ofertas ou dicas).
 Fontes Montserrat em `social/fonts/` (licença OFL).
+
+### Horários e confiabilidade
+- O agendamento do GitHub atrasa ou falha. Por isso o **Relógio do Instagram** (`relogio.yml`) espera até as 9h,
+  dispara o post diário e se reagenda sozinho. Se ele parar, rode-o uma vez em Actions > Relógio do Instagram > Run workflow.
+- Os horários agendados em `instagram-diario.yml` ficam como reserva; o fluxo não publica duas vezes no mesmo dia.
+- Os Stories começam quando o post do dia é publicado e seguem a cada 2h30 até as 23h (máximo 5).
