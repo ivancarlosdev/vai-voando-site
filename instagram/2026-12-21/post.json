@@ -1,0 +1,88 @@
+{
+  "account": "vaivoando.moradadosol",
+  "date": "2026-12-21",
+  "tipo": "ofertas",
+  "slug": "fozdoiguacucultural",
+  "slugs": [
+    "fozdoiguacucultural",
+    "bahia3em1portosegurotran-2",
+    "betocarrerogratishospeda",
+    "europacarnavalemlisboaco",
+    "saltaomelhordonortedaarg"
+  ],
+  "destino": "Foz do Iguaçu",
+  "destinos": [
+    "Foz do Iguaçu",
+    "Porto Seguro",
+    "Balneário Camboriú",
+    "Lisboa",
+    "Salta"
+  ],
+  "country": "Brasil",
+  "caption": "✈️ 5 oportunidades para viajar saindo de São Paulo\nArraste para o lado e veja os valores 👉\n\n1️⃣ Foz do Iguaçu · 5 dias / 4 noites · Aéreo + Hotel\na partir de 15x de R$ 125 ou R$ 1.870 por pessoa + taxas · ATÉ 25% OFF\n\n2️⃣ Porto Seguro · 7 dias / 6 noites · Aéreo + Hotel\na partir de 15x de R$ 142 ou R$ 2.130 por pessoa + taxas · ATÉ 10% OFF\n\n3️⃣ Balneário Camboriú · 6 dias / 5 noites · Aéreo + Hotel\na partir de 15x de R$ 140 ou R$ 2.090 por pessoa + taxas · ATÉ 30% OFF\n\n4️⃣ Lisboa · 7 dias / 6 noites · Aéreo + Hotel\na partir de 15x de R$ 716 ou R$ 10.740 por pessoa + taxas\n\n5️⃣ Salta · 5 dias / 4 noites · Hotel\na partir de 15x de R$ 347 ou R$ 5.195 por pessoa + taxas\n\n💬 Comente o número da oferta que você quer ou chame no WhatsApp (16) 99142-0330\n🔗 www.vaivoandomoradadosol.com.br\n\nValores por pessoa, sujeitos a alteração e à disponibilidade. Taxas de embarque não incluídas.\n\n#VaiVoando #MoradaDoSolViagens #Araraquara #PacotesDeViagem #FozdoIguaçu #PortoSeguro #BalneárioCamboriú #Lisboa #Salta",
+  "ofertas": [
+    {
+      "slug": "fozdoiguacucultural",
+      "destino": "Foz do Iguaçu",
+      "preco": 1870,
+      "parcela": "15x de R$ 125",
+      "taxas": "R$ 398,04",
+      "hotel": "SJ Tour - San Juan Foz do Iguaçu",
+      "saidas": [
+        "18/05/27",
+        "24/09/27",
+        "20/10/27"
+      ]
+    },
+    {
+      "slug": "bahia3em1portosegurotran-2",
+      "destino": "Porto Seguro",
+      "preco": 2130,
+      "parcela": "15x de R$ 142",
+      "taxas": "R$ 398,04",
+      "hotel": "Hotel Shangrilá",
+      "saidas": [
+        "26/01/27",
+        "24/02/27",
+        "17/03/27"
+      ]
+    },
+    {
+      "slug": "betocarrerogratishospeda",
+      "destino": "Balneário Camboriú",
+      "preco": 2090,
+      "parcela": "15x de R$ 140",
+      "taxas": "R$ 398,04",
+      "hotel": "Hotel Rosenbrock",
+      "saidas": [
+        "29/01/27",
+        "24/02/27",
+        "25/03/27"
+      ]
+    },
+    {
+      "slug": "europacarnavalemlisboaco",
+      "destino": "Lisboa",
+      "preco": 10740,
+      "parcela": "15x de R$ 716",
+      "taxas": "",
+      "hotel": "VIP Executive Entrecampos - Hotel & Conference",
+      "saidas": [
+        "04/02/27"
+      ]
+    },
+    {
+      "slug": "saltaomelhordonortedaarg",
+      "destino": "Salta",
+      "preco": 5194.98,
+      "parcela": "15x de R$ 347",
+      "taxas": "",
+      "hotel": "Casa Real",
+      "saidas": [
+        "14/01/27"
+      ]
+    }
+  ],
+  "link": "https://www.vaivoandomoradadosol.com.br/",
+  "stories": 5
+}
