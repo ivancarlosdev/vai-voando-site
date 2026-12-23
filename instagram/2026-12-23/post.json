@@ -1,0 +1,86 @@
+{
+  "account": "vaivoando.moradadosol",
+  "date": "2026-12-23",
+  "tipo": "ofertas",
+  "slug": "natalcomcitytourcumurupi",
+  "slugs": [
+    "natalcomcitytourcumurupi",
+    "aracajucomcitytourpassei-2",
+    "ilheuscomtransfercitytou",
+    "europareveillon2027emmad",
+    "egitocomcruzeiropelonilo-4"
+  ],
+  "destino": "Natal",
+  "destinos": [
+    "Natal",
+    "Aracaju",
+    "Ilhéus",
+    "Madri",
+    "Cairo"
+  ],
+  "country": "Brasil",
+  "caption": "✈️ 5 oportunidades para viajar saindo de São Paulo\nArraste para o lado e veja os valores 👉\n\n1️⃣ Natal · 8 dias / 7 noites · Aéreo + Hotel\na partir de 15x de R$ 175 ou R$ 2.620 por pessoa + taxas · ATÉ 29% OFF\n\n2️⃣ Aracaju · 8 dias / 7 noites · Aéreo + Hotel\na partir de 15x de R$ 166 ou R$ 2.490 por pessoa + taxas · ATÉ 15% OFF\n\n3️⃣ Ilhéus · 7 dias / 6 noites · Aéreo + Hotel\na partir de 15x de R$ 130 ou R$ 1.940 por pessoa + taxas · FIQUE 7 PAGUE 6\n\n4️⃣ Madri · 7 dias / 6 noites · Hotel\na partir de 15x de R$ 1.074 ou R$ 16.110 por pessoa + taxas\n\n5️⃣ Cairo · 12 dias / 11 noites · Aéreo + Hotel\na partir de 15x de R$ 1.084 ou R$ 16.260 por pessoa + taxas\n\n💬 Comente o número da oferta que você quer ou chame no WhatsApp (16) 99142-0330\n🔗 www.vaivoandomoradadosol.com.br\n\nValores por pessoa, sujeitos a alteração e à disponibilidade. Taxas de embarque não incluídas.\n\n#VaiVoando #MoradaDoSolViagens #Araraquara #PacotesDeViagem #Natal #Aracaju #Ilhéus #Madri #Cairo",
+  "ofertas": [
+    {
+      "slug": "natalcomcitytourcumurupi",
+      "destino": "Natal",
+      "preco": 2620,
+      "parcela": "15x de R$ 175",
+      "taxas": "R$ 398,04",
+      "hotel": "Yak Beach Hotel Natal  GRUPO GR",
+      "saidas": [
+        "24/01/27",
+        "16/02/27",
+        "19/02/27"
+      ]
+    },
+    {
+      "slug": "aracajucomcitytourpassei-2",
+      "destino": "Aracaju",
+      "preco": 2490,
+      "parcela": "15x de R$ 166",
+      "taxas": "R$ 398,04",
+      "hotel": "Del Canto Hotel",
+      "saidas": [
+        "23/02/27",
+        "24/10/27",
+        "01/12/27"
+      ]
+    },
+    {
+      "slug": "ilheuscomtransfercitytou",
+      "destino": "Ilhéus",
+      "preco": 1940,
+      "parcela": "15x de R$ 130",
+      "taxas": "R$ 398,04",
+      "hotel": "Pousada Praia Bela - Ilhéus",
+      "saidas": [
+        "26/01/27"
+      ]
+    },
+    {
+      "slug": "europareveillon2027emmad",
+      "destino": "Madri",
+      "preco": 16110,
+      "parcela": "15x de R$ 1.074",
+      "taxas": "",
+      "hotel": "Hotel Riu Plaza España",
+      "saidas": [
+        "27/12/26"
+      ]
+    },
+    {
+      "slug": "egitocomcruzeiropelonilo-4",
+      "destino": "Cairo",
+      "preco": 16260,
+      "parcela": "15x de R$ 1.084",
+      "taxas": "",
+      "hotel": "Hotéis selecionados",
+      "saidas": [
+        "01/02/27"
+      ]
+    }
+  ],
+  "link": "https://www.vaivoandomoradadosol.com.br/",
+  "stories": 5
+}
