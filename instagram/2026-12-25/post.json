@@ -1,0 +1,86 @@
+{
+  "account": "vaivoando.moradadosol",
+  "date": "2026-12-25",
+  "tipo": "ofertas",
+  "slug": "matadesaojoaocomtransfer",
+  "slugs": [
+    "matadesaojoaocomtransfer",
+    "fernandodenoronhacomcami",
+    "maceiocompraiadofrancese",
+    "europareveillon2027emrom",
+    "pariscomdisneyaniversari"
+  ],
+  "destino": "Salvador",
+  "destinos": [
+    "Salvador",
+    "Fernando de Noronha",
+    "Maceió",
+    "Roma",
+    "Paris"
+  ],
+  "country": "Brasil",
+  "caption": "✈️ 5 oportunidades para viajar saindo de São Paulo\nArraste para o lado e veja os valores 👉\n\n1️⃣ Salvador · 6 dias / 5 noites · Aéreo + Hotel\na partir de 15x de R$ 334 ou R$ 5.010 por pessoa + taxas · ATÉ 20% OFF\n\n2️⃣ Fernando de Noronha · 5 dias / 4 noites · Aéreo + Hotel\na partir de 15x de R$ 226 ou R$ 3.380 por pessoa + taxas · ATÉ 12% OFF\n\n3️⃣ Maceió · 8 dias / 7 noites · Aéreo + Hotel\na partir de 15x de R$ 218 ou R$ 3.270 por pessoa + taxas · ATÉ 15% OFF\n\n4️⃣ Roma · 6 dias / 5 noites · Aéreo + Hotel\na partir de 15x de R$ 870 ou R$ 13.050 por pessoa + taxas\n\n5️⃣ Paris · 6 dias / 5 noites · Aéreo + Hotel\na partir de 15x de R$ 757 ou R$ 11.350 por pessoa + taxas\n\n💬 Comente o número da oferta que você quer ou chame no WhatsApp (16) 99142-0330\n🔗 www.vaivoandomoradadosol.com.br\n\nValores por pessoa, sujeitos a alteração e à disponibilidade. Taxas de embarque não incluídas.\n\n#VaiVoando #MoradaDoSolViagens #Araraquara #PacotesDeViagem #Salvador #FernandodeNoronha #Maceió #Roma #Paris",
+  "ofertas": [
+    {
+      "slug": "matadesaojoaocomtransfer",
+      "destino": "Salvador",
+      "preco": 5010,
+      "parcela": "15x de R$ 334",
+      "taxas": "R$ 398,04",
+      "hotel": "Iberostar Waves Bahia",
+      "saidas": [
+        "24/01/27"
+      ]
+    },
+    {
+      "slug": "fernandodenoronhacomcami",
+      "destino": "Fernando de Noronha",
+      "preco": 3380,
+      "parcela": "15x de R$ 226",
+      "taxas": "R$ 398,04",
+      "hotel": "EcoCharme Pousada Pedra do Mar",
+      "saidas": [
+        "29/01/27",
+        "15/03/27",
+        "23/04/27"
+      ]
+    },
+    {
+      "slug": "maceiocompraiadofrancese",
+      "destino": "Maceió",
+      "preco": 3270,
+      "parcela": "15x de R$ 218",
+      "taxas": "R$ 398,04",
+      "hotel": "Acqua Inn",
+      "saidas": [
+        "26/02/27",
+        "08/10/27",
+        "28/11/27"
+      ]
+    },
+    {
+      "slug": "europareveillon2027emrom",
+      "destino": "Roma",
+      "preco": 13050,
+      "parcela": "15x de R$ 870",
+      "taxas": "",
+      "hotel": "Best Western Hotel Piccadilly",
+      "saidas": [
+        "28/12/26"
+      ]
+    },
+    {
+      "slug": "pariscomdisneyaniversari",
+      "destino": "Paris",
+      "preco": 11350,
+      "parcela": "15x de R$ 757",
+      "taxas": "",
+      "hotel": "Fertel Etoile",
+      "saidas": [
+        "16/04/27"
+      ]
+    }
+  ],
+  "link": "https://www.vaivoandomoradadosol.com.br/",
+  "stories": 5
+}
