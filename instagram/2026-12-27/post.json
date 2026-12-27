@@ -1,0 +1,88 @@
+{
+  "account": "vaivoando.moradadosol",
+  "date": "2026-12-27",
+  "tipo": "ofertas",
+  "slug": "portodegalinhascomtransf",
+  "slugs": [
+    "portodegalinhascomtransf",
+    "vitoriacomcitytourpraiad",
+    "fortalezacomlencoisparac-2",
+    "europareveillon2027embar",
+    "mendozabasico"
+  ],
+  "destino": "Recife",
+  "destinos": [
+    "Recife",
+    "Vitória",
+    "Fortaleza",
+    "Barcelona",
+    "Mendoza"
+  ],
+  "country": "Brasil",
+  "caption": "✈️ 5 oportunidades para viajar saindo de São Paulo\nArraste para o lado e veja os valores 👉\n\n1️⃣ Recife · 8 dias / 7 noites · Aéreo + Hotel\na partir de 15x de R$ 142 ou R$ 2.120 por pessoa + taxas · ATÉ 25% OFF\n\n2️⃣ Vitória · 4 dias / 3 noites · Aéreo + Hotel\na partir de 15x de R$ 110 ou R$ 1.640 por pessoa + taxas · ATÉ 20% OFF\n\n3️⃣ Fortaleza · 7 dias / 6 noites · Aéreo + Hotel\na partir de 15x de R$ 146 ou R$ 2.190 por pessoa + taxas · ATÉ 29% OFF\n\n4️⃣ Barcelona · 6 dias / 5 noites · Aéreo + Hotel\na partir de 15x de R$ 930 ou R$ 13.940 por pessoa + taxas\n\n5️⃣ Mendoza · 5 dias / 4 noites · Hotel\na partir de 15x de R$ 217 ou R$ 3.251 por pessoa + taxas\n\n💬 Comente o número da oferta que você quer ou chame no WhatsApp (16) 99142-0330\n🔗 www.vaivoandomoradadosol.com.br\n\nValores por pessoa, sujeitos a alteração e à disponibilidade. Taxas de embarque não incluídas.\n\n#VaiVoando #MoradaDoSolViagens #Araraquara #PacotesDeViagem #Recife #Vitória #Fortaleza #Barcelona #Mendoza",
+  "ofertas": [
+    {
+      "slug": "portodegalinhascomtransf",
+      "destino": "Recife",
+      "preco": 2120,
+      "parcela": "15x de R$ 142",
+      "taxas": "R$ 398,04",
+      "hotel": "Pousada Jardins do Porto",
+      "saidas": [
+        "20/02/27",
+        "03/03/27",
+        "09/04/27"
+      ]
+    },
+    {
+      "slug": "vitoriacomcitytourpraiad",
+      "destino": "Vitória",
+      "preco": 1640,
+      "parcela": "15x de R$ 110",
+      "taxas": "R$ 398,04",
+      "hotel": "Go inn Vitória",
+      "saidas": [
+        "22/01/27",
+        "18/11/27",
+        "29/12/27"
+      ]
+    },
+    {
+      "slug": "fortalezacomlencoisparac-2",
+      "destino": "Fortaleza",
+      "preco": 2190,
+      "parcela": "15x de R$ 146",
+      "taxas": "R$ 398,04",
+      "hotel": "Atlas Beach Hotel Grupo GR",
+      "saidas": [
+        "30/03/27",
+        "19/09/27",
+        "13/11/27"
+      ]
+    },
+    {
+      "slug": "europareveillon2027embar",
+      "destino": "Barcelona",
+      "preco": 13940,
+      "parcela": "15x de R$ 930",
+      "taxas": "",
+      "hotel": "HOTEL CATALONIA GRAN VIA BCN",
+      "saidas": [
+        "28/12/26"
+      ]
+    },
+    {
+      "slug": "mendozabasico",
+      "destino": "Mendoza",
+      "preco": 3251.12,
+      "parcela": "15x de R$ 217",
+      "taxas": "",
+      "hotel": "Crillon Mendoza",
+      "saidas": [
+        "22/03/27"
+      ]
+    }
+  ],
+  "link": "https://www.vaivoandomoradadosol.com.br/",
+  "stories": 5
+}
