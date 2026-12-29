@@ -1,0 +1,87 @@
+{
+  "account": "vaivoando.moradadosol",
+  "date": "2026-12-29",
+  "tipo": "ofertas",
+  "slug": "fozdoiguacuadoisparacasa",
+  "slugs": [
+    "fozdoiguacuadoisparacasa",
+    "betocarrero2transferparq-2",
+    "portosegurocomcitytourep",
+    "curacaoessencial",
+    "buenosairesessencialviaa"
+  ],
+  "destino": "Foz do Iguaçu",
+  "destinos": [
+    "Foz do Iguaçu",
+    "Balneário Camboriú",
+    "Porto Seguro",
+    "Curaçao",
+    "Buenos Aires"
+  ],
+  "country": "Brasil",
+  "caption": "✈️ 5 oportunidades para viajar saindo de São Paulo\nArraste para o lado e veja os valores 👉\n\n1️⃣ Foz do Iguaçu · 5 dias / 4 noites · Aéreo + Hotel\na partir de 15x de R$ 202 ou R$ 3.020 por pessoa + taxas · ATÉ 10% OFF\n\n2️⃣ Balneário Camboriú · 5 dias / 4 noites · Aéreo + Hotel\na partir de 15x de R$ 114 ou R$ 1.710 por pessoa + taxas · ATÉ 25% OFF\n\n3️⃣ Porto Seguro · 6 dias / 5 noites · Aéreo + Hotel\na partir de 15x de R$ 200 ou R$ 2.990 por pessoa + taxas · FIQUE 7 PAGUE 6 OU FIQUE 6 PAGUE 5\n\n4️⃣ Curaçao · 7 dias / 6 noites · Hotel\na partir de 15x de R$ 435 ou R$ 6.519 por pessoa + taxas\n\n5️⃣ Buenos Aires · 5 dias / 4 noites · Hotel\na partir de 15x de R$ 230 ou R$ 3.447 por pessoa + taxas\n\n💬 Comente o número da oferta que você quer ou chame no WhatsApp (16) 99142-0330\n🔗 www.vaivoandomoradadosol.com.br\n\nValores por pessoa, sujeitos a alteração e à disponibilidade. Taxas de embarque não incluídas.\n\n#VaiVoando #MoradaDoSolViagens #Araraquara #PacotesDeViagem #FozdoIguaçu #BalneárioCamboriú #PortoSeguro #Curaçao #BuenosAires",
+  "ofertas": [
+    {
+      "slug": "fozdoiguacuadoisparacasa",
+      "destino": "Foz do Iguaçu",
+      "preco": 3020,
+      "parcela": "15x de R$ 202",
+      "taxas": "R$ 398,04",
+      "hotel": "Nadai Confort Hotel & Spa",
+      "saidas": [
+        "22/01/27",
+        "02/02/27"
+      ]
+    },
+    {
+      "slug": "betocarrero2transferparq-2",
+      "destino": "Balneário Camboriú",
+      "preco": 1710,
+      "parcela": "15x de R$ 114",
+      "taxas": "R$ 398,04",
+      "hotel": "Hotel Rosenbrock",
+      "saidas": [
+        "16/01/27",
+        "21/02/27",
+        "11/04/27"
+      ]
+    },
+    {
+      "slug": "portosegurocomcitytourep",
+      "destino": "Porto Seguro",
+      "preco": 2990,
+      "parcela": "15x de R$ 200",
+      "taxas": "R$ 398,04",
+      "hotel": "Vitória Régia Hotel",
+      "saidas": [
+        "19/01/27",
+        "29/08/27",
+        "26/09/27"
+      ]
+    },
+    {
+      "slug": "curacaoessencial",
+      "destino": "Curaçao",
+      "preco": 6519.07,
+      "parcela": "15x de R$ 435",
+      "taxas": "",
+      "hotel": "Courtyard by Marriott Curacao",
+      "saidas": [
+        "16/05/27"
+      ]
+    },
+    {
+      "slug": "buenosairesessencialviaa",
+      "destino": "Buenos Aires",
+      "preco": 3447.09,
+      "parcela": "15x de R$ 230",
+      "taxas": "",
+      "hotel": "Recoleta Vibes Hotel (ex Impala) Libertad 1215 C1012AAY Buenos Aires, Buenos Aires AR,",
+      "saidas": [
+        "23/01/27"
+      ]
+    }
+  ],
+  "link": "https://www.vaivoandomoradadosol.com.br/",
+  "stories": 5
+}
