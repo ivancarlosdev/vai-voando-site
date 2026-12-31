@@ -1,0 +1,84 @@
+{
+  "account": "vaivoando.moradadosol",
+  "date": "2026-12-31",
+  "tipo": "ofertas",
+  "slug": "ilheusimperdivel",
+  "slugs": [
+    "ilheusimperdivel",
+    "natalcompiparn7noites-2",
+    "jericoacoarabasico",
+    "lisboaessencial",
+    "grandtourclassicocomdese"
+  ],
+  "destino": "Ilhéus",
+  "destinos": [
+    "Ilhéus",
+    "Natal",
+    "Jericoacoara",
+    "Lisboa",
+    "Casablanca"
+  ],
+  "country": "Brasil",
+  "caption": "✈️ 5 oportunidades para viajar saindo de São Paulo\nArraste para o lado e veja os valores 👉\n\n1️⃣ Ilhéus · 6 dias / 5 noites · Aéreo + Hotel\na partir de 15x de R$ 139 ou R$ 2.080 por pessoa + taxas · ATÉ 10% OFF\n\n2️⃣ Natal · 6 dias / 5 noites · Aéreo + Hotel\na partir de 15x de R$ 226 ou R$ 3.390 por pessoa + taxas · ATÉ 20% OFF\n\n3️⃣ Jericoacoara · 6 dias / 5 noites · Aéreo + Hotel\na partir de 15x de R$ 163 ou R$ 2.440 por pessoa + taxas · ATÉ 20% OFF\n\n4️⃣ Lisboa · 6 dias / 5 noites · Aéreo + Hotel\na partir de 15x de R$ 900 ou R$ 13.490 por pessoa + taxas\n\n5️⃣ Casablanca · 11 dias / 10 noites · Aéreo + Hotel\na partir de 15x de R$ 1.006 ou R$ 15.080 por pessoa + taxas\n\n💬 Comente o número da oferta que você quer ou chame no WhatsApp (16) 99142-0330\n🔗 www.vaivoandomoradadosol.com.br\n\nValores por pessoa, sujeitos a alteração e à disponibilidade. Taxas de embarque não incluídas.\n\n#VaiVoando #MoradaDoSolViagens #Araraquara #PacotesDeViagem #Ilhéus #Natal #Jericoacoara #Lisboa #Casablanca",
+  "ofertas": [
+    {
+      "slug": "ilheusimperdivel",
+      "destino": "Ilhéus",
+      "preco": 2080,
+      "parcela": "15x de R$ 139",
+      "taxas": "R$ 398,04",
+      "hotel": "Opaba Praia Hotel",
+      "saidas": [
+        "26/01/27",
+        "08/04/27"
+      ]
+    },
+    {
+      "slug": "natalcompiparn7noites-2",
+      "destino": "Natal",
+      "preco": 3390,
+      "parcela": "15x de R$ 226",
+      "taxas": "R$ 398,04",
+      "hotel": "El Aram Imirá Beach Resort",
+      "saidas": [
+        "24/01/27",
+        "13/02/27"
+      ]
+    },
+    {
+      "slug": "jericoacoarabasico",
+      "destino": "Jericoacoara",
+      "preco": 2440,
+      "parcela": "15x de R$ 163",
+      "taxas": "R$ 398,04",
+      "hotel": "Pousada Numei de Jeri",
+      "saidas": [
+        "17/01/27"
+      ]
+    },
+    {
+      "slug": "lisboaessencial",
+      "destino": "Lisboa",
+      "preco": 13490,
+      "parcela": "15x de R$ 900",
+      "taxas": "",
+      "hotel": "VIP Executive Saldanha",
+      "saidas": [
+        "04/04/27"
+      ]
+    },
+    {
+      "slug": "grandtourclassicocomdese",
+      "destino": "Casablanca",
+      "preco": 15080,
+      "parcela": "15x de R$ 1.006",
+      "taxas": "",
+      "hotel": "HOTÉIS Marrocos: Grand Tour Clássico com Deserto do Saara",
+      "saidas": [
+        "11/06/27"
+      ]
+    }
+  ],
+  "link": "https://www.vaivoandomoradadosol.com.br/",
+  "stories": 5
+}
