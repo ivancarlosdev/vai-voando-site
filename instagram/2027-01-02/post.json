@@ -1,0 +1,88 @@
+{
+  "account": "vaivoando.moradadosol",
+  "date": "2027-01-02",
+  "tipo": "ofertas",
+  "slug": "makaiaracajutransfergrat",
+  "slugs": [
+    "makaiaracajutransfergrat",
+    "maceiocompraiasdofrances",
+    "bentogoncalvesatoscanabr",
+    "santiagocomcitytourgrati",
+    "europacarnavalempariscom"
+  ],
+  "destino": "Aracaju",
+  "destinos": [
+    "Aracaju",
+    "Maceió",
+    "Porto Alegre",
+    "Santiago",
+    "Paris"
+  ],
+  "country": "Brasil",
+  "caption": "✈️ 5 oportunidades para viajar saindo de São Paulo\nArraste para o lado e veja os valores 👉\n\n1️⃣ Aracaju · 6 dias / 5 noites · Aéreo + Hotel\na partir de 10x de R$ 423 ou R$ 4.230 por pessoa + taxas · ATÉ 12% OFF\n\n2️⃣ Maceió · 8 dias / 7 noites · Aéreo + Hotel\na partir de 10x de R$ 309 ou R$ 3.090 por pessoa + taxas · ATÉ 20% OFF\n\n3️⃣ Porto Alegre · 5 dias / 4 noites · Aéreo + Hotel\na partir de 10x de R$ 393 ou R$ 3.930 por pessoa + taxas · ATÉ 20% OFF\n\n4️⃣ Santiago · 6 dias / 5 noites · Hotel\na partir de 10x de R$ 443 ou R$ 4.429 por pessoa + taxas\n\n5️⃣ Paris · 7 dias / 6 noites · Aéreo + Hotel\na partir de 10x de R$ 1.437 ou R$ 14.370 por pessoa + taxas\n\n💬 Comente o número da oferta que você quer ou chame no WhatsApp (16) 99142-0330\n🔗 www.vaivoandomoradadosol.com.br\n\nValores por pessoa, sujeitos a alteração e à disponibilidade. Taxas de embarque não incluídas.\n\n#VaiVoando #MoradaDoSolViagens #Araraquara #PacotesDeViagem #Aracaju #Maceió #PortoAlegre #Santiago #Paris",
+  "ofertas": [
+    {
+      "slug": "makaiaracajutransfergrat",
+      "destino": "Aracaju",
+      "preco": 4230,
+      "parcela": "10x de R$ 423",
+      "taxas": "R$ 398,04",
+      "hotel": "Makai All Inclusive Resort Aracaju",
+      "saidas": [
+        "12/02/27",
+        "24/10/27",
+        "26/01/28"
+      ]
+    },
+    {
+      "slug": "maceiocompraiasdofrances",
+      "destino": "Maceió",
+      "preco": 3090,
+      "parcela": "10x de R$ 309",
+      "taxas": "R$ 398,04",
+      "hotel": "Acqua Inn",
+      "saidas": [
+        "26/02/27",
+        "11/12/27",
+        "10/01/28"
+      ]
+    },
+    {
+      "slug": "bentogoncalvesatoscanabr",
+      "destino": "Porto Alegre",
+      "preco": 3930,
+      "parcela": "10x de R$ 393",
+      "taxas": "R$ 398,04",
+      "hotel": "DallOnder Planalto Hotel Bento Gonçalves",
+      "saidas": [
+        "22/01/27",
+        "18/02/27",
+        "26/02/27"
+      ]
+    },
+    {
+      "slug": "santiagocomcitytourgrati",
+      "destino": "Santiago",
+      "preco": 4429.08,
+      "parcela": "10x de R$ 443",
+      "taxas": "",
+      "hotel": "hUB Providencia",
+      "saidas": [
+        "01/05/27"
+      ]
+    },
+    {
+      "slug": "europacarnavalempariscom",
+      "destino": "Paris",
+      "preco": 14370,
+      "parcela": "10x de R$ 1.437",
+      "taxas": "",
+      "hotel": "Les Jardins du Marais",
+      "saidas": [
+        "04/02/27"
+      ]
+    }
+  ],
+  "link": "https://www.vaivoandomoradadosol.com.br/",
+  "stories": 5
+}
